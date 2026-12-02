@@ -311,3 +311,13 @@ export const PRODUCERS = {
     soundcloud: 'SoundCloud',
   },
 } as const
+
+
+/** Creator-side calls to action (CMO copy, Dec 1 2026). Claims are checked by hand; free, no agency, no cut. */
+export const CREATOR_WAY_IN = {
+  homeLine: 'VTuber? Your file may already be on record.',
+  homeLink: 'Claim it, free.',
+  navLabel: 'Claim your file',
+  claimTop: 'THIS IS MY FILE: CLAIM IT',
+  ownerDashboard: 'YOUR FILE: Open Creator Dashboard →',
+} as const

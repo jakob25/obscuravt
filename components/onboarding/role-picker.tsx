@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ROLES, ROLE_LABELS, type AppRole } from '@/lib/roles'
+import { ROLES, ROLE_PICKER_DISPLAY, type AppRole } from '@/lib/roles'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/lib/auth-context'
 
@@ -54,8 +54,8 @@ export function RolePicker({ onComplete }: Props) {
                   : 'border-border hover:border-vault-bronze/50'
               }`}
             >
-              <p className="font-semibold text-vault-cream">{role}</p>
-              <p className="text-xs text-muted-foreground mt-0.5">{ROLE_LABELS[role]}</p>
+              <p className="font-semibold text-vault-cream">{ROLE_PICKER_DISPLAY[role].name}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">{ROLE_PICKER_DISPLAY[role].hint}</p>
             </button>
           ))}
         </div>

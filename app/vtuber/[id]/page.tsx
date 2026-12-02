@@ -249,6 +249,11 @@ export default async function VTuberProfilePage({ params }: Props) {
           profile={
           <>
             <div className={styles.sectionKicker}>{DOSSIER.subjectRecord}</div>
+            {!vtuber.claimed_by && vtuber.approved !== false && (
+              <div className="mb-3">
+                <ClaimProfileButton variant="top" vtuberId={vtuber.id} vtuberName={vtuber.name} claimedBy={null} approved />
+              </div>
+            )}
               <div className={styles.profileTop}>
                 <CasePhoto
                   src={vtuber.avatar_url}

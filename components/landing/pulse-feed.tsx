@@ -4,6 +4,7 @@ import { GlitchHeading } from '@/components/vault/glitch-heading'
 import { VaultDivider, VaultPanel, GalleryWall, GalleryWallItem } from '@/components/vault/vault-surfaces'
 import { PulseSectionShell } from '@/components/landing/pulse-section-shell'
 import { StartHere } from '@/components/landing/start-here'
+import { VtuberClaimLine } from '@/components/landing/vtuber-claim-line'
 import { HOME_HERO } from '@/lib/site-copy'
 import { supabaseAdmin } from '@/lib/supabase'
 import { approvedCreatorCount } from '@/lib/creator-count'
@@ -258,6 +259,7 @@ export default async function PulseFeed() {
                   {HOME_HERO.nominate}
                 </Link>
               </div>
+              <VtuberClaimLine />
             </div>
             {/* Stats stay, but quieter and after the pitch */}
             <dl className="grid grid-cols-3 gap-2 text-center md:text-left md:min-w-[22rem]" aria-label="On file">

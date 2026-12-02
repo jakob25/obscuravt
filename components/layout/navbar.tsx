@@ -8,12 +8,13 @@ import {
   Menu, X, Compass, Film, Trophy, User,
   LogIn, TrendingUp, Shield, Search, Gamepad2, Gift,
   Bell, ShoppingBag, Calendar, Zap, Eye, MessageSquare, LayoutDashboard,
-  Users, Star, HelpCircle, ChevronDown, Activity,
+  Users, Star, HelpCircle, ChevronDown, Activity, ShieldCheck,
 } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/lib/auth-context'
 import { ProfileSwitcher } from '@/components/profile/profile-switcher'
 import { NavRgbGlitch } from '@/components/vault/nav-rgb-glitch'
+import { CREATOR_WAY_IN } from '@/lib/site-copy'
 
 const navItems = [
   { href: '/pulse',          label: 'Pulse',          icon: Activity   },
@@ -28,6 +29,7 @@ const moreItems = [
   { href: '/weekly',        label: 'Weekly Digest',  icon: Calendar       },
   { href: '/collab',        label: 'Collab',         icon: Users          },
   { href: '/nominator',     label: 'Nominator',      icon: Star           },
+  { href: '/claim',         label: CREATOR_WAY_IN.navLabel, icon: ShieldCheck },
   { href: '/help',          label: 'How It Works',   icon: HelpCircle     },
   // Find My Oshi lives in dashboard widgets (lib/roles.ts find_my_oshi) — not primary nav
   { href: '/tag-validator', label: 'Tag Validator',  icon: Zap            },

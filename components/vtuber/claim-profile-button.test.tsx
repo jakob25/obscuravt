@@ -14,7 +14,7 @@ vi.mock('@/lib/auth-context', () => ({
 let host: HTMLDivElement
 let root: Root
 
-async function mount(props: { claimedBy: string | null; approved?: boolean }) {
+async function mount(props: { claimedBy: string | null; approved?: boolean; variant?: 'actions' | 'top' }) {
   await act(async () => {
     root.render(
       <ClaimProfileButton
@@ -22,6 +22,7 @@ async function mount(props: { claimedBy: string | null; approved?: boolean }) {
         vtuberName="Pipuru"
         claimedBy={props.claimedBy}
         approved={props.approved}
+        variant={props.variant}
       />,
     )
   })
@@ -75,5 +76,32 @@ describe('ClaimProfileButton', () => {
     await mount({ claimedBy: null, approved: false })
     expect(host.textContent).toContain('Pending admin approval')
     expect(host.textContent).not.toContain(DOSSIER.requestLink)
+  })
+
+  it('offers the top-of-file claim link on unclaimed approved files only', async () => {
+    await setup()
+    await mount({ claimedBy: null, approved: true, variant: 'top' })
+    expect(host.textContent).toBe('THIS IS MY FILE: CLAIM IT')
+    expect(host.querySelector('a')?.getAttribute('href')).toBe('/claim?file=vt_pipuru')
+
+    await act(async () => root.unmount())
+    host.remove()
+    await setup()
+    await mount({ claimedBy: 'Someone', approved: true, variant: 'top' })
+    expect(host.textContent).toBe('')
+    await act(async () => root.unmount())
+    host.remove()
+    await setup()
+    await mount({ claimedBy: null, approved: false, variant: 'top' })
+    expect(host.textContent).toBe('')
+  })
+
+  it('points the owner to the Creator Dashboard next to Edit', async () => {
+    await setup()
+    auth.user = { username: 'Pipuru', role: 'Fan' }
+    await mount({ claimedBy: 'Pipuru', approved: true })
+    expect(host.textContent).toContain('Edit')
+    const link = Array.from(host.querySelectorAll('a')).find(a => a.textContent === 'YOUR FILE: Open Creator Dashboard →')
+    expect(link?.getAttribute('href')).toBe('/creator')
   })
 })
