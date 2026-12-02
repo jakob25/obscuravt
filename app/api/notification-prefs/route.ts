@@ -15,6 +15,8 @@ const DEFAULT_PREFS: Record<NotificationType, boolean> = {
   karaoke_open: true,
   schedule_vote: true,
   meme_new: true,
+  claim_approved: true,
+  claim_rejected: true,
 }
 
 export async function GET(req: NextRequest) {

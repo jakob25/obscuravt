@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/session'
 import { recordAuditLog } from '@/lib/audit-log'
+import { createNotification } from '@/lib/notifications'
+import { claimDecisionNotice } from '@/lib/claim-notice'
 
 /** Admin: list claim requests (pending first). */
 export async function GET(req: NextRequest) {
@@ -45,13 +47,15 @@ export async function POST(req: NextRequest) {
   if (request.status !== 'pending') return NextResponse.json({ error: `Already ${request.status}.` }, { status: 409 })
 
   const now = new Date().toISOString()
+  let approvedName: string | null = null
   if (decision === 'approved') {
     const { data: vtuber } = await supabaseAdmin
       .from('vtubers')
-      .select('id,claimed_by,approved')
+      .select('id,name,claimed_by,approved')
       .eq('id', request.vtuber_id)
       .maybeSingle()
     if (!vtuber || !vtuber.approved) return NextResponse.json({ error: 'File not found.' }, { status: 404 })
+    approvedName = typeof vtuber.name === 'string' ? vtuber.name : null
     if (vtuber.claimed_by && vtuber.claimed_by !== request.requested_by) {
       return NextResponse.json({ error: `Already claimed by @${vtuber.claimed_by}.` }, { status: 409 })
     }
@@ -78,6 +82,19 @@ export async function POST(req: NextRequest) {
     .update({ status: decision, reviewed_by: session.username, reviewed_at: now })
     .eq('id', id)
   await recordAuditLog(session.username, `claim_${decision}`, 'vtuber', request.vtuber_id, { request_id: id, requested_by: request.requested_by })
+
+  // Tell the requester. A failed notice never undoes the decision.
+  try {
+    let fileName = approvedName ?? ''
+    if (!fileName) {
+      const { data: named } = await supabaseAdmin.from('vtubers').select('name').eq('id', request.vtuber_id).maybeSingle()
+      fileName = (named?.name as string | undefined) ?? ''
+    }
+    const notice = claimDecisionNotice(decision, fileName)
+    await createNotification(request.requested_by, notice.title, notice.message, notice.type, request.vtuber_id)
+  } catch (e) {
+    console.error('claim decision notice failed:', e instanceof Error ? e.message : e)
+  }
 
   return NextResponse.json({ ok: true, status: decision })
 }

@@ -35,6 +35,8 @@ const NOTIF_LABELS: Record<NotificationType, string> = {
   karaoke_open: 'Karaoke queue',
   schedule_vote: 'Schedule votes',
   meme_new: 'New memes',
+  claim_approved: 'Claim approved',
+  claim_rejected: 'Claim not verified',
 }
 
 export default function MyProfilePage() {
