@@ -2,9 +2,9 @@
 
 export const SITE_NAME = 'ObscuraVT'
 
-export const SITE_TAGLINE = 'The interactive archive of small VTubers.'
+export const SITE_TAGLINE = 'The interactive archive for VTubers and fans.'
 
-export const SITE_HERO = 'The interactive archive of small VTubers.'
+export const SITE_HERO = 'The interactive archive for VTubers and fans.'
 
 export const SITE_DESCRIPTION =
   'Fans: discover small VTubers, file their best moments, and play along. VTubers: a new way to play with your chat. Free. No cut.'
@@ -163,7 +163,7 @@ export const VTUBER_SUBMIT = {
 
 /** Homepage hero (CMO spec, Nov 16 2026). */
 export const HOME_HERO = {
-  title: 'The interactive archive of small VTubers.',
+  title: 'The interactive archive for VTubers and fans.',
   sub: 'Fans: discover small VTubers, file their best moments, and play along. VTubers: a new way to play with your chat. Free. No cut.',
   findOshi: 'FIND MY OSHI →',
   nominate: 'NOMINATE A SUBJECT →',
