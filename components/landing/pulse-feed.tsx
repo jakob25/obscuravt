@@ -467,8 +467,7 @@ export default async function PulseFeed() {
 
         <VaultDivider />
         <p className="text-center text-sm text-muted-foreground">
-          The algorithm didn't show you this.{' '}
-          <span className="text-vault-gold">You did.</span>
+          <span className="text-vault-gold">You found them first.</span>
         </p>
       </div>
     </div>
