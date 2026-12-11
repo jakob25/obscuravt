@@ -8,7 +8,7 @@ import {
   Menu, X, Compass, Film, Trophy, User,
   LogIn, TrendingUp, Shield, Search, Gamepad2, Gift,
   Bell, ShoppingBag, Calendar, Eye, MessageSquare, LayoutDashboard,
-  Users, Star, HelpCircle, ChevronDown, Activity, ShieldCheck, Sparkles,
+  Users, Star, HelpCircle, ChevronDown, Activity, ShieldCheck,
 } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { useAuth } from '@/lib/auth-context'
@@ -20,7 +20,6 @@ import { FEATURES } from '@/lib/features'
 const navItems = [
   { href: '/pulse',          label: 'Pulse',          icon: Activity   },
   { href: '/discover',       label: 'Discover',       icon: Compass    },
-  { href: '/find-my-oshi',   label: 'Find My Oshi',   icon: Sparkles   },
   { href: '/clips',          label: 'Clips',          icon: Film       },
   { href: '/bets',           label: 'Bets',           icon: Trophy     },
   { href: '/leaderboard',    label: 'Leaderboard',    icon: TrendingUp },
@@ -33,6 +32,7 @@ const moreItems = [
   { href: '/nominator',     label: 'Nominator',      icon: Star           },
   { href: '/claim',         label: CREATOR_WAY_IN.navLabel, icon: ShieldCheck },
   { href: '/help',          label: 'How It Works',   icon: HelpCircle     },
+  // Find My Oshi lives in dashboard widgets (lib/roles.ts find_my_oshi) — not primary nav
   { href: '/discovery-games', label: 'Discovery Games', icon: Gamepad2    },
   { href: '/silhouette',    label: 'Who Is This?',   icon: Eye            },
   ...(FEATURES.craneGame ? [{ href: '/crane', label: 'Vault Crane', icon: Gift }] : []),
