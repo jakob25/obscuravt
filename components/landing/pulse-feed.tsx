@@ -11,6 +11,7 @@ import { approvedCreatorCount } from '@/lib/creator-count'
 import { resolveClipThumbnail } from '@/lib/embed-utils'
 import { reconcileDuplicateEmptyVtuberStubs, isNeedsHelpFile, compactVtuberKey } from '@/lib/vtuber-stub-reconcile'
 import { hydrateEmptyVtubersFromTwitch } from '@/lib/vtuber-twitch-hydrate'
+import { runAtMostEvery } from '@/lib/run-throttle'
 
 export const revalidate = 30
 
@@ -23,15 +24,22 @@ async function safeQuery<T>(fn: () => PromiseLike<{ data: T | null; error?: any 
   }
 }
 
+/**
+ * Stub cleanup + Twitch/YouTube fill write to the DB and call outside APIs. They used to run on
+ * every homepage visit (~1 s+ each time); results are saved, so once per 10 minutes per server
+ * instance is enough. Still inline on the request that runs them — nothing runs in the background.
+ */
+const ENRICH_WINDOW_MS = 10 * 60 * 1000
+
 async function getPulse() {
   try {
-    await reconcileDuplicateEmptyVtuberStubs()
+    await runAtMostEvery('pulse:stub-reconcile', ENRICH_WINDOW_MS, () => reconcileDuplicateEmptyVtuberStubs())
   } catch (e) {
     console.error('stub reconcile', e)
   }
 
   try {
-    await hydrateEmptyVtubersFromTwitch(12)
+    await runAtMostEvery('pulse:twitch-hydrate', ENRICH_WINDOW_MS, () => hydrateEmptyVtubersFromTwitch(12))
   } catch (e) {
     console.error('twitch hydrate', e)
   }
