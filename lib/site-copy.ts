@@ -209,6 +209,17 @@ export const PAGE_META = {
   },
   discover: { title: 'Vibe Map — browse VTubers by personality · ObscuraVT' },
   clips: { title: 'Raw Clips — every clip links back to the creator · ObscuraVT' },
+  /** Per-route titles/descriptions, Dec 11 2026 (CMO punch list, each line checked against the code). */
+  search: { title: `Search the Archive · ${SITE_NAME}`, description: "Search small VTubers by name, vibe tag or constellation." },
+  schedule: { title: `Stream Schedule · ${SITE_NAME}`, description: "See when VTubers on file go live." },
+  leaderboard: { title: `Leaderboard · ${SITE_NAME}`, description: "Fans ranked by Scraps and prediction accuracy." },
+  help: { title: `Help · ${SITE_NAME}`, description: "How ObscuraVT works, from finding VTubers to claiming your file." },
+  resources: { title: `Creator Resources · ${SITE_NAME}`, description: "Chat-integrated games, setup tools and a debut checklist for VTubers." },
+  bets: { title: `Bets · ${SITE_NAME}`, description: "Play predictions with Scraps, ObscuraVT's free play currency. No real money involved." },
+  forums: { title: `Forums · ${SITE_NAME}`, description: "Talk VTubers with other fans." },
+  weekly: { title: `The Weekly · ${SITE_NAME}`, description: "This week's new clips and bets on ObscuraVT." },
+  fanArt: { title: `Fan Art · ${SITE_NAME}`, description: "Fan art of small VTubers, shared by fans." },
+  discoveryGames: { title: `Discovery Games · ${SITE_NAME}`, description: "Quick games for finding your next oshi." },
   nominator: {
     title: 'Nominate a VTuber · ObscuraVT',
     description: 'Know a small VTuber who belongs on file? Nominate them. We verify, then file them.',
