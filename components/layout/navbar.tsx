@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import {
   Menu, X, Compass, Film, Trophy, User,
   LogIn, TrendingUp, Shield, Search, Gamepad2, Gift,
-  Bell, ShoppingBag, Calendar, Eye, MessageSquare, LayoutDashboard,
+  Bell, ShoppingBag, Calendar, Zap, Eye, MessageSquare, LayoutDashboard,
   Users, Star, HelpCircle, ChevronDown, Activity, ShieldCheck,
 } from 'lucide-react'
 import { useState, useEffect } from 'react'
@@ -33,6 +33,7 @@ const moreItems = [
   { href: '/claim',         label: CREATOR_WAY_IN.navLabel, icon: ShieldCheck },
   { href: '/help',          label: 'How It Works',   icon: HelpCircle     },
   // Find My Oshi lives in dashboard widgets (lib/roles.ts find_my_oshi) — not primary nav
+  { href: '/tag-validator', label: 'Tag Validator',  icon: Zap            },
   { href: '/discovery-games', label: 'Discovery Games', icon: Gamepad2    },
   { href: '/silhouette',    label: 'Who Is This?',   icon: Eye            },
   ...(FEATURES.craneGame ? [{ href: '/crane', label: 'Vault Crane', icon: Gift }] : []),
