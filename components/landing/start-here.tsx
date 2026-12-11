@@ -64,7 +64,6 @@ export function StartHere({ creatorHref, creatorName }: StartHereProps) {
           <li key={s.n}>
             <Link
               href={s.href}
-              aria-label={`Step ${s.n}: ${s.title}. ${s.cta}`}
               className="group flex h-full items-start gap-3 rounded-lg border border-border bg-vault-deep/40 p-3 hover:border-vault-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.98] motion-safe:transition-transform"
             >
               <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-vault-gold/15 text-vault-gold">

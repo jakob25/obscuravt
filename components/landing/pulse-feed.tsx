@@ -314,7 +314,7 @@ export default async function PulseFeed() {
                   key={c.id}
                   className={`vault-card rounded-lg overflow-hidden hover:border-vault-gold/30 transition-all bg-vault-deep/40 border border-border${i >= 3 ? ' max-sm:hidden' : ''}`}
                 >
-                  <a href={c.clip_url} target="_blank" rel="noopener noreferrer" className="relative aspect-video bg-vault-deep block">
+                  <a href={c.clip_url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${c.title || 'clip'}`} className="relative aspect-video bg-vault-deep block">
                     {c.thumbnail_url ? (
                       <img src={c.thumbnail_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
                     ) : (
