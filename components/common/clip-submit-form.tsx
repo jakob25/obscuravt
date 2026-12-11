@@ -53,6 +53,13 @@ function matchVtuberFromHint(vtubers: VTuber[], hint: string, strict = false): V
   return vtubers.find(v => compactName(v.name).includes(compact) || v.name.toLowerCase().includes(h.toLowerCase()))
 }
 
+/** Send signed-out visitors to /login and back to this form afterwards (login honors ?next=). */
+function goToLoginWithNext(e: React.MouseEvent<HTMLAnchorElement>) {
+  const { pathname, search } = window.location
+  const back = pathname === '/clips' ? '/clips?submit=1' : pathname + search
+  e.currentTarget.href = '/login?next=' + encodeURIComponent(back)
+}
+
 export function ClipSubmitForm({ prefillVtuberId, prefillName, onSuccess, onCancel }: ClipSubmitFormProps) {
   const { vibeTags } = useVibeTags()
   const { vtubers } = useVTubers()
@@ -308,16 +315,17 @@ export function ClipSubmitForm({ prefillVtuberId, prefillName, onSuccess, onCanc
         <div className="flex items-center gap-2 p-3 rounded-lg bg-vault-gold/10 border border-vault-gold/30 text-sm text-vault-gold">
           <AlertCircle className="h-4 w-4 flex-shrink-0" />
           <span>
-            You need to be <a href="/login" className="underline hover:text-vault-amber">signed in</a> to submit clips.
+            <a href="/login" onClick={goToLoginWithNext} className="underline hover:text-vault-amber">Sign in</a> to submit clips. You&apos;ll come straight back here.
           </span>
         </div>
       )}
 
       {/* URL */}
       <div>
-        <label className="block text-sm font-medium text-vault-cream mb-1.5">Video URL</label>
+        <label htmlFor="clip-url" className="block text-sm font-medium text-vault-cream mb-1.5">Video URL</label>
         <div className="relative">
           <Input
+            id="clip-url"
             type="url"
             placeholder="https://youtube.com/watch?v=... or https://twitch.tv/..."
             value={url}
@@ -365,13 +373,14 @@ export function ClipSubmitForm({ prefillVtuberId, prefillName, onSuccess, onCanc
 
       {/* Title */}
       <div>
-        <label className="block text-sm font-medium text-vault-cream mb-1.5">
+        <label htmlFor="clip-title" className="block text-sm font-medium text-vault-cream mb-1.5">
           Clip Title
           {titleAutoFilled && !titleTouchedRef.current && (
             <span className="ml-2 text-xs text-vault-gold font-normal">auto-filled from link</span>
           )}
         </label>
         <Input
+          id="clip-title"
           placeholder="Give this moment a memorable title..."
           value={title}
           onChange={e => {
@@ -391,8 +400,9 @@ export function ClipSubmitForm({ prefillVtuberId, prefillName, onSuccess, onCanc
           </p>
         )}
         <div className={prefillVtuberId ? 'hidden' : undefined}>
-          <label className="block text-sm font-medium text-vault-cream mb-1.5">VTuber</label>
+          <label htmlFor="clip-vtuber" className="block text-sm font-medium text-vault-cream mb-1.5">VTuber</label>
           <select
+            id="clip-vtuber"
             value={selectedVTuber}
             onChange={e => {
               setSelectedVTuber(e.target.value)
@@ -430,13 +440,14 @@ export function ClipSubmitForm({ prefillVtuberId, prefillName, onSuccess, onCanc
 
         {!selectedVTuber && (
           <div>
-            <label className="block text-sm font-medium text-vault-cream mb-1.5">
+            <label htmlFor="clip-creator-name" className="block text-sm font-medium text-vault-cream mb-1.5">
               Creator name
               {authorFromMeta && !nameTouchedRef.current && freeTextName && (
                 <span className="ml-2 text-xs text-vault-gold font-normal">from link</span>
               )}
             </label>
             <Input
+              id="clip-creator-name"
               placeholder="Name of the VTuber in this clip"
               value={freeTextName}
               onChange={e => {
@@ -525,11 +536,6 @@ export function ClipSubmitForm({ prefillVtuberId, prefillName, onSuccess, onCanc
           Submit Clip
         </Button>
       </div>
-      {!canSubmit && (
-        <p className="text-xs text-muted-foreground text-center">
-          <a href="/login" className="text-vault-gold hover:underline">Sign in</a> to submit clips
-        </p>
-      )}
     </form>
   )
 }
