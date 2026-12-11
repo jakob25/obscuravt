@@ -120,7 +120,7 @@ export function FindMyOshiQuiz() {
               <div>
                 <h2 className="text-2xl font-bold text-vault-cream mb-3">Who is your Oshi?</h2>
                 <p className="text-muted-foreground leading-relaxed max-w-md mx-auto">
-                  {QUESTIONS.length} questions. We match you to creators the algorithm doesn&apos;t want you to see — by vibe, not clout.
+                  {QUESTIONS.length} questions. We match you to creators by vibe, not clout.
                 </p>
               </div>
               <Button
