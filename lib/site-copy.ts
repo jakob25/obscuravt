@@ -4,6 +4,9 @@ export const SITE_NAME = 'ObscuraVT'
 
 export const SITE_TAGLINE = 'The interactive archive for VTubers and fans.'
 
+/** Default page title (browser tab + link previews). */
+export const SITE_TITLE = `${SITE_NAME} — The interactive archive for VTubers and fans`
+
 export const SITE_HERO = 'The interactive archive for VTubers and fans.'
 
 export const SITE_DESCRIPTION =
