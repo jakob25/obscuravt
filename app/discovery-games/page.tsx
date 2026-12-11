@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Eye, Gift, Compass, Sparkles } from 'lucide-react'
 import { GlitchHeading } from '@/components/vault/glitch-heading'
 import { VaultDivider, VaultPanel } from '@/components/vault/vault-surfaces'
+import { FEATURES } from '@/lib/features'
 
 const GAMES = [
   {
@@ -12,12 +13,12 @@ const GAMES = [
     description: 'Guess the VTuber from silhouettes on each dossier. Owners can upload custom art.',
     icon: Eye,
   },
-  {
+  ...(FEATURES.craneGame ? [{
     href: '/crane',
     title: 'Vault Crane',
     description: 'Claw machine with profile pictures as prizes. Catch a creator and open their dossier.',
     icon: Gift,
-  },
+  }] : []),
   {
     href: '/find-my-oshi',
     title: 'Find My Oshi',

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { GlitchHeading } from '@/components/vault/glitch-heading'
 import { VaultPanel } from '@/components/vault/vault-surfaces'
 import { shuffle } from '@/lib/discovery-games'
+import { FEATURES } from '@/lib/features'
 
 interface SilhouetteEntry {
   id: string
@@ -176,9 +177,11 @@ export default function SilhouettePage() {
               <Button onClick={restart} variant="outline" className="border-border text-vault-cream gap-2">
                 <RotateCcw className="h-4 w-4" /> Play again
               </Button>
-              <Button asChild variant="outline" className="border-vault-bronze/40">
-                <Link href="/crane">Vault Crane</Link>
-              </Button>
+              {FEATURES.craneGame && (
+                <Button asChild variant="outline" className="border-vault-bronze/40">
+                  <Link href="/crane">Vault Crane</Link>
+                </Button>
+              )}
               <Button asChild className="bg-vault-gold hover:bg-vault-amber text-vault-deep font-semibold gap-2">
                 <Link href="/discover">Explore Star Map</Link>
               </Button>

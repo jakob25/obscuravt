@@ -15,6 +15,7 @@ import { useAuth } from '@/lib/auth-context'
 import { ProfileSwitcher } from '@/components/profile/profile-switcher'
 import { NavRgbGlitch } from '@/components/vault/nav-rgb-glitch'
 import { CREATOR_WAY_IN } from '@/lib/site-copy'
+import { FEATURES } from '@/lib/features'
 
 const navItems = [
   { href: '/pulse',          label: 'Pulse',          icon: Activity   },
@@ -35,7 +36,7 @@ const moreItems = [
   { href: '/tag-validator', label: 'Tag Validator',  icon: Zap            },
   { href: '/discovery-games', label: 'Discovery Games', icon: Gamepad2    },
   { href: '/silhouette',    label: 'Who Is This?',   icon: Eye            },
-  { href: '/crane',         label: 'Vault Crane',    icon: Gift           },
+  ...(FEATURES.craneGame ? [{ href: '/crane', label: 'Vault Crane', icon: Gift }] : []),
   { href: '/forums',        label: 'Forums',         icon: MessageSquare  },
 ]
 
