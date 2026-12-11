@@ -34,6 +34,7 @@ import { wrapDisplayName } from '@/lib/wrap-display-name'
 import { MusicByLine } from '@/components/producer/music-by-line'
 import { boothHasProducers, producersForVtuber } from '@/lib/producers-server'
 import { STUDIO_NICHE_ID } from '@/lib/producers'
+import { FEATURES } from '@/lib/features'
 
 const supabase = getSupabaseClient()
 
@@ -313,12 +314,14 @@ export default async function VTuberProfilePage({ params }: Props) {
               </div>
             <MusicByLine producers={musicBy} studioDoor={showBoothDoor} />
             <div className={styles.actions}>
-              <Link
-                href={`/vtuber/${id}/fan-corner`}
-                className="px-4 py-1.5 text-xs border border-case-ink-dim hover:bg-case-ink-dim hover:text-case-paper-1 transition-colors"
-              >
-                FAN CORNER
-              </Link>
+              {FEATURES.fanCornerPage && (
+                <Link
+                  href={`/vtuber/${id}/fan-corner`}
+                  className="px-4 py-1.5 text-xs border border-case-ink-dim hover:bg-case-ink-dim hover:text-case-paper-1 transition-colors"
+                >
+                  FAN CORNER
+                </Link>
+              )}
               <AddToCircleButton vtuberId={vtuber.id} vtuberName={vtuber.name} />
               <ShareButton
                 path={`/vtuber/${id}`}
@@ -364,7 +367,7 @@ export default async function VTuberProfilePage({ params }: Props) {
                 </div>
               ) : (
                 <Link
-                  href={`/vtuber/${id}/fan-corner#submit`}
+                  href={`/cmdmi?profile=${encodeURIComponent(id)}`}
                   className="px-5 py-2.5 text-sm border border-case-link text-case-link hover:bg-case-link hover:text-case-paper-1 transition-colors font-medium"
                 >
                   + SUBMIT IDEA

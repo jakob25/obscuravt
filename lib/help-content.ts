@@ -1,4 +1,5 @@
 import { SITE_CONTACT } from '@/lib/site-copy'
+import { FEATURES } from '@/lib/features'
 
 export interface HelpItem {
   q: string
@@ -80,12 +81,12 @@ export const HELP_SECTIONS: HelpSection[] = [
   },
   {
     id: 'fan-corner',
-    title: 'Fan Corner',
+    title: FEATURES.fanCornerPage ? 'Fan Corner' : 'Clips and Fan Art',
     items: [
-      {
+      ...(FEATURES.fanCornerPage ? [{
         q: 'What is the Fan Corner?',
         a: 'Per-dossier hub for memes, fan art, karaoke, Q&A, predictions, and schedule votes.',
-      },
+      }] : []),
       {
         q: 'How do clips work?',
         a: 'Submit clips with a timestamp and platform link. Every clip links to the original upload.',
@@ -95,8 +96,10 @@ export const HELP_SECTIONS: HelpSection[] = [
         a: 'Wager scraps on stream outcomes. Winners split the pool when the bet resolves. See the Bets page.',
       },
       {
-        q: 'Can I submit memes or fan art?',
-        a: 'Yes — from a dossier\'s fan corner. Fan art can be an image or Twitter/X link.',
+        q: FEATURES.fanCornerPage ? 'Can I submit memes or fan art?' : 'Can I submit fan art?',
+        a: FEATURES.fanCornerPage
+          ? 'Yes — from a dossier\'s fan corner. Fan art can be an image or Twitter/X link.'
+          : 'Yes — sign in, open the creator\'s dossier, follow its art link to their Fan Art wall, and pin an uploaded image or an X post link.',
       },
     ],
   },
