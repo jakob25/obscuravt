@@ -221,8 +221,9 @@ export function FindMyOshiQuiz() {
                         href={`/vtuber/${vtuber.id}`}
                         className="block group"
                     >
-                      <VaultPanel className="p-4 flex items-center gap-4 hover:border-vault-gold/30 transition-all"
-                      >
+                      <VaultPanel className="p-4 hover:border-vault-gold/30 transition-all">
+                        {/* VaultPanel wraps children in its own block div, so the row layout lives here */}
+                        <div className="flex items-center gap-3 sm:gap-4">
                         {/* Quiz match number (how well your answers fit), not a creator ranking */}
                         <div aria-label={oshiMatchBadge(i)} className={`flex-shrink-0 h-8 min-w-[4.5rem] px-2 rounded-full flex items-center justify-center font-bold text-[10px] tracking-wider ${
                           i === 0 ? 'bg-vault-gold text-vault-deep' :
@@ -260,6 +261,7 @@ export function FindMyOshiQuiz() {
                         </div>
 
                         <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-vault-gold transition-colors flex-shrink-0" />
+                        </div>
                       </VaultPanel>
                       </Link>
                     )
