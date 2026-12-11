@@ -1,7 +1,7 @@
 import { caseFileImage, OG_CONTENT_TYPE, OG_SIZE } from '@/lib/og/case-file-card'
-import { DOSSIER, HOME_SHARE_LINE, SITE_TAGLINE } from '@/lib/site-copy'
+import { DOSSIER, HOME_SHARE_LINE, SITE_TAGLINE, SITE_TITLE } from '@/lib/site-copy'
 
-export const alt = 'ObscuraVT — find VTubers by vibe and tag, not sub count'
+export const alt = SITE_TITLE
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
 
