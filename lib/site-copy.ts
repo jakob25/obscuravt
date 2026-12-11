@@ -211,7 +211,7 @@ export const PAGE_META = {
   clips: { title: 'Raw Clips — every clip links back to the creator · ObscuraVT' },
   nominator: {
     title: 'Nominate a VTuber · ObscuraVT',
-    description: 'Name a VTuber the algorithm skipped. We verify, then file them.',
+    description: 'Know a small VTuber who belongs on file? Nominate them. We verify, then file them.',
   },
 } as const
 
