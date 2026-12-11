@@ -81,7 +81,7 @@ export const HELP_SECTIONS: HelpSection[] = [
   },
   {
     id: 'fan-corner',
-    title: FEATURES.fanCornerPage ? 'Fan Corner' : 'Clips and Fan Art',
+    title: FEATURES.fanCornerPage ? 'Fan Corner' : 'Clips, Bets and Fan Art',
     items: [
       ...(FEATURES.fanCornerPage ? [{
         q: 'What is the Fan Corner?',
