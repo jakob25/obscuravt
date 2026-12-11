@@ -12,6 +12,7 @@ import { resolveClipThumbnail } from '@/lib/embed-utils'
 import { reconcileDuplicateEmptyVtuberStubs, isNeedsHelpFile, compactVtuberKey } from '@/lib/vtuber-stub-reconcile'
 import { hydrateEmptyVtubersFromTwitch } from '@/lib/vtuber-twitch-hydrate'
 import { runAtMostEvery } from '@/lib/run-throttle'
+import { sizedAvatarUrl } from '@/lib/avatar-size'
 
 export const revalidate = 30
 
@@ -316,7 +317,7 @@ export default async function PulseFeed() {
                 >
                   <a href={c.clip_url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${c.title || 'clip'}`} className="relative aspect-video bg-vault-deep block">
                     {c.thumbnail_url ? (
-                      <img src={c.thumbnail_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                      <img src={c.thumbnail_url} alt="" loading={i < 3 ? undefined : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center text-muted-foreground text-[10px]">No preview</div>
                     )}
@@ -368,7 +369,7 @@ export default async function PulseFeed() {
                   className={`vault-card rounded-xl p-4 hover:border-sky-400/40 transition-all flex items-center gap-3 border border-sky-400/20 bg-vault-deep/40${i >= 3 ? ' max-sm:hidden' : ''}`}
                 >
                   {v.avatar_url ? (
-                    <img src={v.avatar_url} alt="" className="h-10 w-10 rounded-full object-cover flex-shrink-0" />
+                    <img src={sizedAvatarUrl(v.avatar_url, 80) ?? undefined} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 rounded-full object-cover flex-shrink-0" />
                   ) : (
                     <div className="h-10 w-10 rounded-full bg-sky-400/20 flex items-center justify-center text-sky-300 font-bold flex-shrink-0">
                       {v.name?.[0] ?? '?'}
@@ -394,7 +395,7 @@ export default async function PulseFeed() {
                   <div key={a.id} className={i >= 3 ? 'max-sm:hidden' : undefined}>
                     <GalleryWallItem tilt={i % 3 === 0 ? 'right' : i % 3 === 1 ? 'left' : 'none'}>
                       <div className="bg-muted/20">
-                        <img src={a.image_url} alt="fan art" className="w-full object-cover" />
+                        <img src={a.image_url} alt="fan art" loading="lazy" decoding="async" className="w-full object-cover" />
                         <div className="p-2 bg-vault-deep/80">
                           <span className="text-[10px] text-muted-foreground">fan art · {a.submitted_by}</span>
                         </div>
@@ -419,7 +420,7 @@ export default async function PulseFeed() {
                   className={`vault-card rounded-xl p-4 hover:border-vault-gold/30 transition-all flex items-center gap-3 bg-vault-deep/40${i >= 3 ? ' max-sm:hidden' : ''}`}
                 >
                   {v.avatar_url ? (
-                    <img src={v.avatar_url} alt="" className="h-10 w-10 rounded-full object-cover flex-shrink-0" />
+                    <img src={sizedAvatarUrl(v.avatar_url, 80) ?? undefined} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 rounded-full object-cover flex-shrink-0" />
                   ) : (
                     <div className="h-10 w-10 rounded-full bg-vault-gold/20 flex items-center justify-center text-vault-gold font-bold flex-shrink-0">
                       {v.name?.[0] ?? '?'}
