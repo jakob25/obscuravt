@@ -79,7 +79,7 @@ export default function NotificationsPage() {
           </Button>
         )}
       </div>
-      <p className="text-sm text-muted-foreground mb-4">Bets, CMDI, and Circle activity.</p>
+      <p className="text-sm text-muted-foreground mb-4">Bets, Chat Made Me Do It, and Circle activity.</p>
       <VaultDivider className="mb-6" />
 
       {loading ? (

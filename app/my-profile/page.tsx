@@ -24,9 +24,9 @@ interface ScrapTx {
 }
 
 const NOTIF_LABELS: Record<NotificationType, string> = {
-  cmdmi_selected: 'CMDI idea selected',
-  cmdmi_funded: 'CMDI goal funded',
-  cmdmi_new: 'New CMDI activity',
+  cmdmi_selected: 'Chat Made Me Do It idea selected',
+  cmdmi_funded: 'Chat Made Me Do It goal funded',
+  cmdmi_new: 'New Chat Made Me Do It activity',
   bet_voting: 'Bet voting phase',
   bet_won: 'Bet wins',
   bet_lost: 'Bet losses',
