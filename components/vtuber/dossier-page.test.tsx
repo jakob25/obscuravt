@@ -31,7 +31,7 @@ vi.mock('@/components/discovery/silhouette-asset-panel', () => ({ SilhouetteAsse
 vi.mock('@/components/common/share-button', () => ({ ShareButton: () => <button>Share</button> }))
 vi.mock('@/components/vault/page-back-nav', () => ({ PageBackNav: () => <a href="/discover">Back</a> }))
 
-import VTuberProfilePage from '@/app/vtuber/[id]/page'
+import VTuberProfilePage from '@/app/vtuber/[id]/(dossier)/page'
 
 beforeEach(() => { db.artError = false; db.music = false; db.calls.length = 0; db.profile.bio = 'Real field notes from the profile.' })
 
