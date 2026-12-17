@@ -34,6 +34,7 @@ import { wrapDisplayName } from '@/lib/wrap-display-name'
 import { MusicByLine } from '@/components/producer/music-by-line'
 import { boothHasProducers, producersForVtuber } from '@/lib/producers-server'
 import { STUDIO_NICHE_ID } from '@/lib/producers'
+import { FEATURES } from '@/lib/features'
 
 const supabase = getSupabaseClient()
 
@@ -85,9 +86,7 @@ export default async function VTuberProfilePage({ params }: Props) {
     notFound()
   }
 
-  // Optional art can load alongside the existing identity/sidebar lookups.
   const dossierArtPromise = fetchDossierArt(id)
-  // "Music by" credits (producer files); a missing table just means no line.
   const musicByPromise = producersForVtuber(id)
 
   const synced = await syncTwitchChannelIdentity({
@@ -140,8 +139,6 @@ export default async function VTuberProfilePage({ params }: Props) {
   const clusterTag = tags.find(t => t.startsWith('clust_'))
   const cluster = clusterTag ? tagMap[clusterTag] : null
 
-  // Niche-specific page: only for niches listed in NICHE_PAGE_BY_CLUSTER, and
-  // only when there is real content. A failed lookup just means no extra page.
   let nicheClusterId: string | null = null
   try {
     const { data: nicheClusters } = await supabase
@@ -154,8 +151,6 @@ export default async function VTuberProfilePage({ params }: Props) {
     console.error('dossier niche lookup', e)
   }
   const nichePageKind = nichePageKindFor(nicheClusterId)
-  // No lore or character records are stored yet; the World page appears once
-  // they are (with the world dossiers work) and the creator actually has some.
   const worldRecordCount = 0
   const showWorldPage = nichePageKind === 'world' && worldRecordCount > 0
   const dossierPicturesPromise = nichePageKind === 'pictures'
@@ -233,12 +228,9 @@ export default async function VTuberProfilePage({ params }: Props) {
   const { posts: dossierPictures } = await dossierPicturesPromise
   const showPicturesPage = dossierPictures.length > 0
   const musicBy = await musicByPromise
-  // Door into The Booth for creators in The Studio niche, once it has producers.
   const showBoothDoor = nicheClusterId === STUDIO_NICHE_ID && await boothHasProducers()
 
   const accessLine = vtuber.claimed_by ? DOSSIER.claimed : DOSSIER.unclaimed
-  // Reuse the existing curated creator overview; otherwise quote the actual bio.
-  // Never synthesize a new description or treat collective membership as lore.
   const coverSnapshot = creatorSummaries.find(entry => entry.id === vtuber.id)?.text || vtuber.bio || null
 
   return (
@@ -258,6 +250,11 @@ export default async function VTuberProfilePage({ params }: Props) {
           profile={
           <>
             <div className={styles.sectionKicker}>{DOSSIER.subjectRecord}</div>
+            {!vtuber.claimed_by && vtuber.approved !== false && (
+              <div className="mb-3">
+                <ClaimProfileButton variant="top" vtuberId={vtuber.id} vtuberName={vtuber.name} claimedBy={null} approved />
+              </div>
+            )}
               <div className={styles.profileTop}>
                 <CasePhoto
                   src={vtuber.avatar_url}
@@ -317,12 +314,14 @@ export default async function VTuberProfilePage({ params }: Props) {
               </div>
             <MusicByLine producers={musicBy} studioDoor={showBoothDoor} />
             <div className={styles.actions}>
-              <Link
-                href={`/vtuber/${id}/fan-corner`}
-                className="px-4 py-1.5 text-xs border border-case-ink-dim hover:bg-case-ink-dim hover:text-case-paper-1 transition-colors"
-              >
-                FAN CORNER
-              </Link>
+              {FEATURES.fanCornerPage && (
+                <Link
+                  href={`/vtuber/${id}/fan-corner`}
+                  className="px-4 py-1.5 text-xs border border-case-ink-dim hover:bg-case-ink-dim hover:text-case-paper-1 transition-colors"
+                >
+                  FAN CORNER
+                </Link>
+              )}
               <AddToCircleButton vtuberId={vtuber.id} vtuberName={vtuber.name} />
               <ShareButton
                 path={`/vtuber/${id}`}
@@ -368,7 +367,7 @@ export default async function VTuberProfilePage({ params }: Props) {
                 </div>
               ) : (
                 <Link
-                  href={`/vtuber/${id}/fan-corner#submit`}
+                  href={`/cmdmi?profile=${encodeURIComponent(id)}`}
                   className="px-5 py-2.5 text-sm border border-case-link text-case-link hover:bg-case-link hover:text-case-paper-1 transition-colors font-medium"
                 >
                   + SUBMIT IDEA
@@ -422,99 +421,60 @@ export default async function VTuberProfilePage({ params }: Props) {
                       <div key={bet.id} className="text-sm">
                         <div className="font-medium">{bet.title}</div>
                         {bet.options.length > 0 && (
-                          <div className="text-xs text-case-ink-dim">
-                            {bet.options.join(' · ')}
-                          </div>
+                          <div className="text-xs text-muted-foreground">{bet.options.join(' / ')}</div>
                         )}
                       </div>
                     ))}
-                    <Link
-                      href="/bets"
-                      className="inline-block mt-1 text-xs text-case-link hover:underline"
-                    >
-                      All open bets →
-                    </Link>
                   </div>
                 ) : (
-                  <div className="text-sm text-case-ink-dim">
-                    {EMPTY.bets}
-                  </div>
+                  <p className="text-sm text-muted-foreground">{EMPTY.bets}</p>
                 )}
               </div>
             </div>
-            <NeedsHelpContribute
-              vtuberId={vtuber.id}
-              vtuberName={vtuber.name}
-              needsHelp={needsHelp}
-              missing={missing}
-            />
 
-            <SilhouetteAssetPanel
-              vtuberId={vtuber.id}
-              vtuberName={vtuber.name}
-              claimedBy={vtuber.claimed_by ?? null}
-              initialSilhouetteUrl={vtuber.silhouette_url ?? null}
-            />
-            {/* Collective membership is real, but is not fictional world lore
-                or a character roster. Keep those distinctions explicit. */}
-            {corpo && (
-              <section className={styles.collective}>
-                <div className={styles.notesLabel}>{DOSSIER.collective}</div>
-                <h3><Link href={`/corpo/${encodeURIComponent(corpo.slug)}`} className={styles.textLink}>{corpo.name} →</Link></h3>
-                {corpo.bio && <p>{corpo.bio}</p>}
-                {corpoSiblings.length > 0 && <>
-                  <h4 className={`${styles.notesLabel} mt-6`}>{DOSSIER.members}</h4>
-                  <div className={styles.characters}>
-                    {corpoSiblings.map(member => (
-                      <Link key={member.id} href={`/vtuber/${encodeURIComponent(member.id)}`} className={styles.character}>
-                        {member.avatar_url && <img src={member.avatar_url} alt="" loading="lazy" />}
-                        {member.name}
-                      </Link>
-                    ))}
-                  </div>
-                </>}
-              </section>
+            {needsHelp && (
+              <NeedsHelpContribute
+                vtuberId={vtuber.id}
+                vtuberName={vtuber.name}
+                needsHelp={needsHelp}
+                missing={missing}
+              />
             )}
 
-          </>
-          }
-          nichePage={showPicturesPage ? { key: 'pictures', label: DOSSIER.pictures, content:
-          <DossierPicturesSheet posts={dossierPictures} />
-          } : showWorldPage ? { key: 'world', label: DOSSIER.world, content:
-          <>
-            <div className={styles.sheetHeading}><h2 className="section-label text-case-teal">{DOSSIER.world}</h2></div>
-            <section className={styles.worldSection}>
-              <h3 className={styles.notesLabel}>{DOSSIER.lore}</h3>
-              <p className={styles.empty}>{DOSSIER.noLore}</p>
-            </section>
-            <section className={styles.worldSection}>
-              <h3 className={styles.notesLabel}>{DOSSIER.characters}</h3>
-              <p className={styles.empty}>{DOSSIER.noCharacters}</p>
-            </section>
-          </> } : null}
-          clips={
-          <>
-            <div className={styles.sheetHeading}>
-              <h2 className="section-label text-case-teal">CLIPS ON FILE</h2>
-              <Link href={`/clips?vtuber=${encodeURIComponent(id)}`} className={styles.textLink}>{DOSSIER.clipsAll}</Link>
-            </div>
-            <DossierClipSubmit vtuberId={vtuber.id} vtuberName={vtuber.name} />
-            {dossierClips.length > 0 ? (
-              <div className={styles.clipGrid}>
-                {dossierClips.map(clip => {
-                  const url = publicMediaUrl(clip.clip_url)
-                  return (
-                    <a key={clip.id} href={url || '/clips'} target={url ? '_blank' : undefined} rel={url ? 'noopener noreferrer' : undefined} className={styles.clipCard}>
-                      {clip.thumbnail_url && <div className={styles.clipThumbnail}><img src={clip.thumbnail_url} alt="" loading="lazy" /></div>}
-                      <div className={styles.clipTitle}>{clip.title}</div>
-                    </a>
-                  )
-                })}
+            {corpo && (
+              <div className="mt-6">
+                <div className="section-label mb-2 text-case-teal">PART OF {corpo.name.toUpperCase()}</div>
+                <div className="flex flex-wrap gap-2">
+                  {corpoSiblings.map(s => (
+                    <Link key={s.id} href={`/vtuber/${s.id}`} className="text-xs text-case-teal hover:underline">
+                      {s.name}
+                    </Link>
+                  ))}
+                </div>
               </div>
-            ) : <p className={styles.empty}>{EMPTY.clips}</p>}
+            )}
           </>
           }
-          art={<DossierArtSheet art={dossierArt} unavailable={artUnavailable} vtuberId={id} />}
+          nichePage={showWorldPage ? { key: 'world', label: DOSSIER.world, content: null } : showPicturesPage ? { key: 'pictures', label: 'Pictures', content: <DossierPicturesSheet posts={dossierPictures} /> } : null}
+          clips={
+            <div>
+              <DossierClipSubmit vtuberId={vtuber.id} vtuberName={vtuber.name} />
+              <div className="grid grid-cols-2 gap-2 mt-4">
+                {dossierClips.map(c => (
+                  <a key={c.id} href={c.clip_url || '#'} target="_blank" rel="noopener noreferrer" className="block text-xs text-case-teal hover:underline">
+                    {c.title}
+                  </a>
+                ))}
+              </div>
+            </div>
+          }
+          art={<DossierArtSheet art={dossierArt} unavailable={artUnavailable} vtuberId={vtuber.id} />}
+        />
+        <SilhouetteAssetPanel
+          vtuberId={vtuber.id}
+          vtuberName={vtuber.name}
+          claimedBy={vtuber.claimed_by ?? null}
+          initialSilhouetteUrl={vtuber.silhouette_url ?? null}
         />
       </div>
     </div>
@@ -532,8 +492,6 @@ function publicMediaUrl(value: string | null | undefined): string | null {
 }
 
 async function fetchDossierPictures(vtuberId: string): Promise<{ posts: DossierPicture[] }> {
-  // Same graceful fallback as optional fan_art: a missing table or query
-  // error means no pictures page, not a broken dossier.
   try {
     const { data, error } = await supabaseAdmin
       .from('niche_photo_posts')
@@ -554,8 +512,6 @@ async function fetchDossierPictures(vtuberId: string): Promise<{ posts: DossierP
 }
 
 async function fetchDossierArt(vtuberId: string): Promise<{ art: DossierArt[]; unavailable: boolean }> {
-  // The same unreported gallery records used by /api/fan-art. A missing
-  // optional table or an unavailable feed must not take down the dossier.
   try {
     const { data, error: artError } = await supabaseAdmin
       .from('fan_art')

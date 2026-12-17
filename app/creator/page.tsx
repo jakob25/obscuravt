@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useAuth } from '@/lib/auth-context'
-import { normalizeRole } from '@/lib/roles'
+import { normalizeRole, canUseCreatorTools } from '@/lib/roles'
 import { PageHeader } from '@/components/vault/page-header'
 import { VaultFrame } from '@/components/vault/vault-frame'
 import {
@@ -14,6 +14,7 @@ import { VaultDivider } from '@/components/vault/vault-surfaces'
 import { CollabRequestForm } from '@/components/collab/collab-request-form'
 import { OwnerFileEditor } from '@/components/creator/owner-file-editor'
 import { CollabNotifications } from '@/components/collab/collab-notifications'
+import { FEATURES } from '@/lib/features'
 
 interface ClaimedProfile {
   id: string
@@ -43,13 +44,14 @@ export default function CreatorDashboardPage() {
   const [activeId, setActiveId] = useState<string | null>(null)
   const [claimRows, setClaimRows] = useState<Array<{ vtuberId: string; name: string; status: string; claimedAt?: string; reason?: string }>>([])
 
+  // Owning a claimed file opens the dashboard whatever the stored role is (approving a claim doesn't change roles).
+  const [ownedChecked, setOwnedChecked] = useState(false)
   const role = normalizeRole(user?.role ?? null)
-  const allowed = role === 'VTuber' || role === 'Creator'
+  const allowed = canUseCreatorTools(user?.role, profiles.length)
 
   useEffect(() => {
     if (loading) return
     if (!user) { router.push('/login'); return }
-    if (!allowed) { router.push('/'); return }
 
     Promise.all([
       fetch('/api/profiles/claimed', { credentials: 'include' }).then(r => r.ok ? r.json() : null),
@@ -58,8 +60,14 @@ export default function CreatorDashboardPage() {
       setProfiles(claimedData?.profiles ?? [])
       setActiveId(claimedData?.activeId ?? claimedData?.profiles?.[0]?.id ?? null)
       setClaimRows(statusData?.profiles ?? [])
-    }).catch(() => {})
-  }, [user, loading, allowed, router])
+      setOwnedChecked(true)
+    }).catch(() => { setOwnedChecked(true) })
+  }, [user, loading, router])
+
+  useEffect(() => {
+    if (!ownedChecked || !user || allowed) return
+    router.push('/')
+  }, [ownedChecked, user, allowed, router])
 
   if (loading || !user || !allowed) return null
 
@@ -70,7 +78,7 @@ export default function CreatorDashboardPage() {
       <PageHeader
         fallbackHref="/"
         title="Creator Dashboard"
-        description={role === 'VTuber' ? 'Manage claimed profiles and fan tools.' : 'Clip, curate, and nominate creators.'}
+        description={role === 'VTuber' || (role !== 'Creator' && profiles.length > 0) ? 'Manage claimed profiles and fan tools.' : 'Clip, curate, and nominate creators.'}
         className="mb-4"
       />
       <VaultDivider className="mb-6" />
@@ -162,17 +170,20 @@ export default function CreatorDashboardPage() {
 
       {activeId && (
         <div className="space-y-6">
-          <VaultFrame className="p-5">
-            <h2 className="text-sm font-semibold text-vault-cream mb-3">
-              Quick engagement
-            </h2>
-            <p className="text-xs text-muted-foreground mb-3">
-              Memes, Q&A, karaoke requests, predictions — all on your public dossier.
-            </p>
-            <Link href={`/vtuber/${encodeURIComponent(activeId)}`} className="text-sm text-vault-gold hover:underline">
-              Open {active?.name ?? 'profile'} engagement hub →
-            </Link>
-          </VaultFrame>
+          {/* The dossier has no engagement hub yet (FEATURES.fanCornerPage). */}
+          {FEATURES.fanCornerPage && (
+            <VaultFrame className="p-5">
+              <h2 className="text-sm font-semibold text-vault-cream mb-3">
+                Quick engagement
+              </h2>
+              <p className="text-xs text-muted-foreground mb-3">
+                Memes, Q&A, karaoke requests, predictions — all on your public dossier.
+              </p>
+              <Link href={`/vtuber/${encodeURIComponent(activeId)}`} className="text-sm text-vault-gold hover:underline">
+                Open {active?.name ?? 'profile'} engagement hub →
+              </Link>
+            </VaultFrame>
+          )}
 
           <CollabRequestForm />
           <CollabNotifications />

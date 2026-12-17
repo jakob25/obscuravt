@@ -38,9 +38,13 @@ export async function WhatsHere() {
               <a className="text-vault-gold underline-offset-2 hover:underline" href={`/vtuber/${c.id}`}>
                 {c.name || c.handle || c.id}
               </a>
-              {c.handle && c.name && c.handle.toLowerCase() !== c.name.toLowerCase() ? (
-                <span className="text-muted-foreground"> · @{c.handle}</span>
-              ) : null}
+              {(() => {
+                // Stored handles may already start with '@' (same strip as app/search/page.tsx).
+                const handle = (c.handle ?? '').replace(/^@+/, '')
+                return handle && c.name && handle.toLowerCase() !== c.name.toLowerCase() ? (
+                  <span className="text-muted-foreground"> · @{handle}</span>
+                ) : null
+              })()}
             </li>
           ))}
         </ul>

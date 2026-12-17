@@ -3,6 +3,7 @@
 import { Suspense, useState, useEffect, useCallback } from 'react'
 import { useAuth } from '@/lib/auth-context'
 import { normalizeRole } from '@/lib/roles'
+import { useOwnsVtuber } from '@/hooks/use-owns-vtuber'
 import { ThumbsUp, Target, Coins } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
@@ -41,7 +42,9 @@ function CmdmiPageContent() {
   const [pledgeAmount, setPledgeAmount] = useState<Record<string, string>>({})
   const [busyId, setBusyId] = useState<string | null>(null)
 
-  const isOwner = normalizeRole(user?.role ?? null) === 'VTuber' && !!profileId
+  // The server checks ownership; the button shows for the VTuber role or anyone who owns this file.
+  const { owns: ownsFile } = useOwnsVtuber(profileId, null)
+  const isOwner = (normalizeRole(user?.role ?? null) === 'VTuber' || ownsFile) && !!profileId
 
   const load = useCallback(async () => {
     setLoading(true)

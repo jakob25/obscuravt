@@ -2,7 +2,7 @@ import { getShareProfile } from '@/lib/vtuber-share-meta'
 import { ALLOWED_HOSTS, isAllowedHttpsUrl } from '@/lib/safe-fetch'
 import { caseFileImage, OG_CONTENT_TYPE, OG_SIZE } from '@/lib/og/case-file-card'
 import { clusterNameFor } from '@/lib/og/cluster-name'
-import { DOSSIER } from '@/lib/site-copy'
+import { DOSSIER, SITE_TAGLINE } from '@/lib/site-copy'
 
 export const alt = 'ObscuraVT creator file'
 export const size = OG_SIZE
@@ -14,7 +14,7 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   const { id } = await params
   const profile = await getShareProfile(id)
   if (!profile) {
-    return caseFileImage({ stamp: DOSSIER.onRecord, title: 'ObscuraVT', lines: ['Find VTubers by vibe and tag, not sub count.'] })
+    return caseFileImage({ stamp: DOSSIER.onRecord, title: 'ObscuraVT', lines: [SITE_TAGLINE] })
   }
   const name = String(profile.name ?? 'ObscuraVT')
   const rawAvatar = profile.avatar_url ? String(profile.avatar_url).trim() : ''

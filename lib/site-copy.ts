@@ -2,12 +2,15 @@
 
 export const SITE_NAME = 'ObscuraVT'
 
-export const SITE_TAGLINE = 'Find VTubers by vibe and tag, not sub count.'
+export const SITE_TAGLINE = 'The interactive archive for VTubers and fans.'
 
-export const SITE_HERO = 'Find VTubers by vibe and tag, not sub count.'
+/** Default page title (browser tab + link previews). */
+export const SITE_TITLE = `${SITE_NAME} — The interactive archive for VTubers and fans`
+
+export const SITE_HERO = 'The interactive archive for VTubers and fans.'
 
 export const SITE_DESCRIPTION =
-  'Find VTubers by vibe, tags and clips, not sub count. Every clip links back to the creator.'
+  'Fans: discover small VTubers, file their best moments, and play along. VTubers: a new way to interact with your fans. Free. No cut.'
 
 
 /** Public X account for feedback and profile-link requests. Handle is the single source. */
@@ -163,8 +166,8 @@ export const VTUBER_SUBMIT = {
 
 /** Homepage hero (CMO spec, Nov 16 2026). */
 export const HOME_HERO = {
-  title: 'Find VTubers by vibe, not sub count.',
-  sub: 'Watch a clip. Open the file. Follow the channel. Free. No agency. No cut.',
+  title: 'The interactive archive for VTubers and fans.',
+  sub: 'Fans: discover small VTubers, file their best moments, and play along. VTubers: a new way to interact with your fans. Free. No cut.',
   findOshi: 'FIND MY OSHI →',
   nominate: 'NOMINATE A SUBJECT →',
   fileClip: '+ FILE A CLIP',
@@ -172,7 +175,7 @@ export const HOME_HERO = {
 } as const
 
 /** Homepage share card lines (CMO spec). The second line is the site tagline. */
-export const HOME_SHARE_LINE = "THE ALGORITHM DIDN'T SHOW YOU THIS. YOU DID."
+export const HOME_SHARE_LINE = 'YOU FOUND THEM FIRST.'
 
 /** Find My Oshi results + share (CMO spec). */
 export const OSHI_SHARE = {
@@ -206,9 +209,20 @@ export const PAGE_META = {
   },
   discover: { title: 'Vibe Map — browse VTubers by personality · ObscuraVT' },
   clips: { title: 'Raw Clips — every clip links back to the creator · ObscuraVT' },
+  /** Per-route titles/descriptions, Dec 11 2026 (CMO punch list, each line checked against the code). */
+  search: { title: `Search the Archive · ${SITE_NAME}`, description: "Search small VTubers by name, vibe tag or constellation." },
+  schedule: { title: `Stream Schedule · ${SITE_NAME}`, description: "See when VTubers on file go live." },
+  leaderboard: { title: `Leaderboard · ${SITE_NAME}`, description: "Fans ranked by Scraps and prediction accuracy." },
+  help: { title: `Help · ${SITE_NAME}`, description: "How ObscuraVT works, from finding VTubers to claiming your file." },
+  resources: { title: `Creator Resources · ${SITE_NAME}`, description: "Chat-integrated games, setup tools and a debut checklist for VTubers." },
+  bets: { title: `Bets · ${SITE_NAME}`, description: "Play predictions with Scraps, ObscuraVT's free play currency. No real money involved." },
+  forums: { title: `Forums · ${SITE_NAME}`, description: "Talk VTubers with other fans." },
+  weekly: { title: `The Weekly · ${SITE_NAME}`, description: "This week's new clips and bets on ObscuraVT." },
+  fanArt: { title: `Fan Art · ${SITE_NAME}`, description: "Fan art of small VTubers, shared by fans." },
+  discoveryGames: { title: `Discovery Games · ${SITE_NAME}`, description: "Quick games for finding your next oshi." },
   nominator: {
     title: 'Nominate a VTuber · ObscuraVT',
-    description: 'Name a VTuber the algorithm skipped. We verify, then file them.',
+    description: 'Know a small VTuber who belongs on file? Nominate them. We verify, then file them.',
   },
 } as const
 
@@ -310,4 +324,14 @@ export const PRODUCERS = {
     bluesky: 'Bluesky',
     soundcloud: 'SoundCloud',
   },
+} as const
+
+
+/** Creator-side calls to action (CMO copy, Dec 1 2026). Claims are checked by hand; free, no agency, no cut. */
+export const CREATOR_WAY_IN = {
+  homeLine: 'VTuber? Your file may already be on record.',
+  homeLink: 'Claim it, free.',
+  navLabel: 'Claim your file',
+  claimTop: 'THIS IS MY FILE: CLAIM IT',
+  ownerDashboard: 'YOUR FILE: Open Creator Dashboard →',
 } as const

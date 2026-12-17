@@ -7,6 +7,7 @@ import { CheckCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { GlitchHeading } from '@/components/vault/glitch-heading'
 import { VaultDivider, VaultPanel } from '@/components/vault/vault-surfaces'
+import { claimNoticeHref } from '@/lib/claim-notice'
 
 interface Notification {
   id: string
@@ -78,7 +79,7 @@ export default function NotificationsPage() {
           </Button>
         )}
       </div>
-      <p className="text-sm text-muted-foreground mb-4">Bets, CMDI, and Circle activity.</p>
+      <p className="text-sm text-muted-foreground mb-4">Bets, Chat Made Me Do It, and Circle activity.</p>
       <VaultDivider className="mb-6" />
 
       {loading ? (
@@ -96,7 +97,11 @@ export default function NotificationsPage() {
             <button
               key={n.id}
               type="button"
-              onClick={() => !n.is_read && markRead(n.id)}
+              onClick={() => {
+                if (!n.is_read) markRead(n.id)
+                const href = claimNoticeHref(n.type, n.related_id)
+                if (href) router.push(href)
+              }}
               className={`w-full text-left transition-all hover:border-vault-gold/20 ${
                 n.is_read ? 'opacity-60' : ''
               }`}

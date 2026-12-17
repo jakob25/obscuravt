@@ -10,7 +10,7 @@ import { SiteBackdrop } from '@/components/layout/site-backdrop'
 import { ThemeProvider } from '@/components/layout/theme-provider'
 import { ThemeQuerySync } from '@/components/layout/theme-query-sync'
 import { THEME_INIT_SCRIPT } from '@/lib/theme'
-import { SITE_DESCRIPTION, SITE_NAME } from '@/lib/site-copy'
+import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/site-copy'
 import './globals.css'
 
 const spaceGrotesk = Space_Grotesk({ 
@@ -26,7 +26,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: `${SITE_NAME} — Discover VTubers by Vibe`,
+  title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   keywords: ['VTuber', 'discovery', 'clips', 'streaming', 'community', 'oshi', 'bets'],
   icons: {

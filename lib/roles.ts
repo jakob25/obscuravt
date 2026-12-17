@@ -41,3 +41,23 @@ export const ROLE_LABELS: Record<AppRole, string> = {
   Creator: 'Creator — clip, curate, and grow the community',
   Fan: 'Fan — discover oshis, save clips, and join the conversation',
 }
+
+/**
+ * Who may open owner tools (/creator, /analytics): the VTuber and Creator roles, plus anyone
+ * who owns a claimed file. Approving a claim does not change the requester's stored role, so
+ * ownership has to count on its own. Stored roles are never changed by this.
+ */
+export function canUseCreatorTools(role: string | null | undefined, ownedFileCount: number): boolean {
+  const r = normalizeRole(role)
+  return r === 'VTuber' || r === 'Creator' || ownedFileCount > 0
+}
+
+/**
+ * What the onboarding role picker shows. Display only: the stored value stays 'Creator'
+ * (the dashboard check and existing accounts depend on it). 'Creator' means someone who clips.
+ */
+export const ROLE_PICKER_DISPLAY: Record<AppRole, { name: string; hint: string }> = {
+  VTuber: { name: 'VTuber', hint: ROLE_LABELS.VTuber },
+  Creator: { name: 'Clipper', hint: 'Clipper — you clip and curate' },
+  Fan: { name: 'Fan', hint: ROLE_LABELS.Fan },
+}

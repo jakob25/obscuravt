@@ -4,12 +4,15 @@ import { GlitchHeading } from '@/components/vault/glitch-heading'
 import { VaultDivider, VaultPanel, GalleryWall, GalleryWallItem } from '@/components/vault/vault-surfaces'
 import { PulseSectionShell } from '@/components/landing/pulse-section-shell'
 import { StartHere } from '@/components/landing/start-here'
+import { VtuberClaimLine } from '@/components/landing/vtuber-claim-line'
 import { HOME_HERO } from '@/lib/site-copy'
 import { supabaseAdmin } from '@/lib/supabase'
 import { approvedCreatorCount } from '@/lib/creator-count'
 import { resolveClipThumbnail } from '@/lib/embed-utils'
 import { reconcileDuplicateEmptyVtuberStubs, isNeedsHelpFile, compactVtuberKey } from '@/lib/vtuber-stub-reconcile'
 import { hydrateEmptyVtubersFromTwitch } from '@/lib/vtuber-twitch-hydrate'
+import { runAtMostEvery } from '@/lib/run-throttle'
+import { sizedAvatarUrl } from '@/lib/avatar-size'
 
 export const revalidate = 30
 
@@ -22,15 +25,22 @@ async function safeQuery<T>(fn: () => PromiseLike<{ data: T | null; error?: any 
   }
 }
 
+/**
+ * Stub cleanup + Twitch/YouTube fill write to the DB and call outside APIs. They used to run on
+ * every homepage visit (~1 s+ each time); results are saved, so once per 10 minutes per server
+ * instance is enough. Still inline on the request that runs them — nothing runs in the background.
+ */
+const ENRICH_WINDOW_MS = 10 * 60 * 1000
+
 async function getPulse() {
   try {
-    await reconcileDuplicateEmptyVtuberStubs()
+    await runAtMostEvery('pulse:stub-reconcile', ENRICH_WINDOW_MS, () => reconcileDuplicateEmptyVtuberStubs())
   } catch (e) {
     console.error('stub reconcile', e)
   }
 
   try {
-    await hydrateEmptyVtubersFromTwitch(12)
+    await runAtMostEvery('pulse:twitch-hydrate', ENRICH_WINDOW_MS, () => hydrateEmptyVtubersFromTwitch(12))
   } catch (e) {
     console.error('twitch hydrate', e)
   }
@@ -258,6 +268,7 @@ export default async function PulseFeed() {
                   {HOME_HERO.nominate}
                 </Link>
               </div>
+              <VtuberClaimLine />
             </div>
             {/* Stats stay, but quieter and after the pitch */}
             <dl className="grid grid-cols-3 gap-2 text-center md:text-left md:min-w-[22rem]" aria-label="On file">
@@ -304,9 +315,9 @@ export default async function PulseFeed() {
                   key={c.id}
                   className={`vault-card rounded-lg overflow-hidden hover:border-vault-gold/30 transition-all bg-vault-deep/40 border border-border${i >= 3 ? ' max-sm:hidden' : ''}`}
                 >
-                  <a href={c.clip_url} target="_blank" rel="noopener noreferrer" className="relative aspect-video bg-vault-deep block">
+                  <a href={c.clip_url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${c.title || 'clip'}`} className="relative aspect-video bg-vault-deep block">
                     {c.thumbnail_url ? (
-                      <img src={c.thumbnail_url} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                      <img src={c.thumbnail_url} alt="" loading={i < 3 ? undefined : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center text-muted-foreground text-[10px]">No preview</div>
                     )}
@@ -358,7 +369,7 @@ export default async function PulseFeed() {
                   className={`vault-card rounded-xl p-4 hover:border-sky-400/40 transition-all flex items-center gap-3 border border-sky-400/20 bg-vault-deep/40${i >= 3 ? ' max-sm:hidden' : ''}`}
                 >
                   {v.avatar_url ? (
-                    <img src={v.avatar_url} alt="" className="h-10 w-10 rounded-full object-cover flex-shrink-0" />
+                    <img src={sizedAvatarUrl(v.avatar_url, 80) ?? undefined} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 rounded-full object-cover flex-shrink-0" />
                   ) : (
                     <div className="h-10 w-10 rounded-full bg-sky-400/20 flex items-center justify-center text-sky-300 font-bold flex-shrink-0">
                       {v.name?.[0] ?? '?'}
@@ -384,7 +395,7 @@ export default async function PulseFeed() {
                   <div key={a.id} className={i >= 3 ? 'max-sm:hidden' : undefined}>
                     <GalleryWallItem tilt={i % 3 === 0 ? 'right' : i % 3 === 1 ? 'left' : 'none'}>
                       <div className="bg-muted/20">
-                        <img src={a.image_url} alt="fan art" className="w-full object-cover" />
+                        <img src={a.image_url} alt="fan art" loading="lazy" decoding="async" className="w-full object-cover" />
                         <div className="p-2 bg-vault-deep/80">
                           <span className="text-[10px] text-muted-foreground">fan art · {a.submitted_by}</span>
                         </div>
@@ -409,7 +420,7 @@ export default async function PulseFeed() {
                   className={`vault-card rounded-xl p-4 hover:border-vault-gold/30 transition-all flex items-center gap-3 bg-vault-deep/40${i >= 3 ? ' max-sm:hidden' : ''}`}
                 >
                   {v.avatar_url ? (
-                    <img src={v.avatar_url} alt="" className="h-10 w-10 rounded-full object-cover flex-shrink-0" />
+                    <img src={sizedAvatarUrl(v.avatar_url, 80) ?? undefined} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 rounded-full object-cover flex-shrink-0" />
                   ) : (
                     <div className="h-10 w-10 rounded-full bg-vault-gold/20 flex items-center justify-center text-vault-gold font-bold flex-shrink-0">
                       {v.name?.[0] ?? '?'}
@@ -465,8 +476,7 @@ export default async function PulseFeed() {
 
         <VaultDivider />
         <p className="text-center text-sm text-muted-foreground">
-          The algorithm didn't show you this.{' '}
-          <span className="text-vault-gold">You did.</span>
+          <span className="text-vault-gold">You found them first.</span>
         </p>
       </div>
     </div>

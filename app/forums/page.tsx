@@ -13,7 +13,7 @@ export default function ForumsIndexPage() {
       <PageHeader
         fallbackHref="/discover"
         title="Forums"
-        description="Constellation gossip. No algorithm, just vibes."
+        description="Constellation gossip. Talk VTubers with other fans."
       />
       <VaultDivider className="mb-6" />
 

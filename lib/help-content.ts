@@ -1,4 +1,5 @@
 import { SITE_CONTACT } from '@/lib/site-copy'
+import { FEATURES } from '@/lib/features'
 
 export interface HelpItem {
   q: string
@@ -30,7 +31,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         q: 'What are Vault Scraps?',
-        a: 'In-site currency for bets, shop items, and CMDI pledges. Earn them via daily bonus, tag validation, and winning bets.',
+        a: 'In-site currency for bets, shop items, and Chat Made Me Do It pledges. Earn them via daily bonus, tag validation, and winning bets.',
       },
     ],
   },
@@ -40,7 +41,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     items: [
       {
         q: 'What is Your Circle?',
-        a: 'Creators you follow. Their CMDI goals, memes, Q&A, and schedule votes appear in one feed on your dashboard.',
+        a: 'Creators you follow. Their Chat Made Me Do It goals, memes, Q&A, and schedule votes appear in one feed on your dashboard.',
       },
       {
         q: 'How do I add someone to my Circle?',
@@ -52,7 +53,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         q: 'What shows up in notifications?',
-        a: 'Bet results, CMDI updates, Q&A, memes, karaoke, and schedule votes from creators in your Circle.',
+        a: 'Bet results, Chat Made Me Do It updates, Q&A, memes, karaoke, and schedule votes from creators in your Circle.',
       },
     ],
   },
@@ -66,7 +67,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         q: 'How do I submit an idea?',
-        a: 'Sign in, open a creator\'s fan corner or CMDI board, and post a title plus details.',
+        a: 'Sign in, open the creator\'s Chat Made Me Do It board (+ Submit idea on their dossier), and post a title plus details.',
       },
       {
         q: 'What are pledges?',
@@ -74,18 +75,18 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         q: 'I\'m a VTuber — how do I run it?',
-        a: 'Once your profile is linked, open CMDI from Creator Dashboard, pick an idea, and set a scraps goal.',
+        a: 'Once your profile is linked, open Chat Made Me Do It from the Creator Dashboard, pick an idea, and set a scraps goal.',
       },
     ],
   },
   {
     id: 'fan-corner',
-    title: 'Fan Corner',
+    title: FEATURES.fanCornerPage ? 'Fan Corner' : 'Clips, Bets and Fan Art',
     items: [
-      {
+      ...(FEATURES.fanCornerPage ? [{
         q: 'What is the Fan Corner?',
         a: 'Per-dossier hub for memes, fan art, karaoke, Q&A, predictions, and schedule votes.',
-      },
+      }] : []),
       {
         q: 'How do clips work?',
         a: 'Submit clips with a timestamp and platform link. Every clip links to the original upload.',
@@ -95,8 +96,10 @@ export const HELP_SECTIONS: HelpSection[] = [
         a: 'Wager scraps on stream outcomes. Winners split the pool when the bet resolves. See the Bets page.',
       },
       {
-        q: 'Can I submit memes or fan art?',
-        a: 'Yes — from a dossier\'s fan corner. Fan art can be an image or Twitter/X link.',
+        q: FEATURES.fanCornerPage ? 'Can I submit memes or fan art?' : 'Can I submit fan art?',
+        a: FEATURES.fanCornerPage
+          ? 'Yes — from a dossier\'s fan corner. Fan art can be an image or Twitter/X link.'
+          : 'Yes — sign in, open the creator\'s dossier, follow its art link to their Fan Art wall, and pin an uploaded image or an X post link.',
       },
     ],
   },
@@ -110,11 +113,11 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         q: 'What is the Creator Dashboard?',
-        a: 'Hub for claimed profiles: schedule, CMDI, fan art, collab, resources, and analytics.',
+        a: 'Hub for claimed profiles: schedule, Chat Made Me Do It, fan art, collab, resources, and analytics.',
       },
       {
         q: 'What does the Analytics page show?',
-        a: 'Circle followers, memes, fan art, karaoke, Q&A, CMDI, and clips — activity on ObscuraVT only.',
+        a: 'Circle followers, memes, fan art, karaoke, Q&A, Chat Made Me Do It, and clips — activity on ObscuraVT only.',
       },
       {
         q: 'How are tags assigned?',
@@ -176,7 +179,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         q: 'What can I spend scraps on?',
-        a: 'Bets, CMDI pledges, and shop cosmetics. Scraps stay on ObscuraVT.',
+        a: 'Bets, Chat Made Me Do It pledges, and shop cosmetics. Scraps stay on ObscuraVT.',
       },
       {
         q: 'Where is my transaction history?',

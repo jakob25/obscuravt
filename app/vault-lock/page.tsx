@@ -96,7 +96,7 @@ export default function VaultLockHomepage() {
 
         {/* Headline */}
         <h1 className="text-6xl md:text-7xl font-medium tracking-[-2px] leading-none mb-6 max-w-4xl">
-          Find the VTubers<br />the Algorithms don&apos;t want you to find.
+          Find small VTubers<br />worth knowing.
         </h1>
 
         <p className="max-w-md text-[#a38f6b] text-xl mb-10">

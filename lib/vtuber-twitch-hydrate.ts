@@ -1,6 +1,7 @@
 import { supabaseAdmin } from '@/lib/supabase'
 import { extractVideoId } from '@/lib/embed-utils'
 import { helixClipBroadcasters, helixProfileImage, helixUserProfile, parseTwitchLogin } from '@/lib/twitch-helix'
+import { youtubeChannelProfile, youtubeTarget } from '@/lib/youtube-avatar'
 
 function emptyText(v: string | null | undefined): boolean {
   return !(v && String(v).trim())
@@ -9,6 +10,15 @@ function emptyText(v: string | null | undefined): boolean {
 function needsFace(url: string | null | undefined): boolean {
   if (emptyText(url)) return true
   return /-profile_image-(70x70|150x150|300x300)/i.test(String(url))
+}
+
+/** Short original-batch IDs are vt_<login>. Newer ones are vt_<name>_<hex>. */
+function loginFromId(id: string): string | null {
+  const m = /^vt_([a-z0-9_]{3,25})$/i.exec(id)
+  if (!m) return null
+  const slug = m[1].toLowerCase()
+  if (/_[0-9a-f]{6}$/.test(slug)) return null
+  return slug
 }
 
 async function loginFromClips(profileId: string, name?: string | null): Promise<string | null> {
@@ -52,9 +62,38 @@ type HydrateRow = {
   avatar_url?: string | null
 }
 
+async function applyYoutubeToRow(row: HydrateRow): Promise<boolean> {
+  const target = youtubeTarget(row)
+  if (!target) return false
+  const profile = await youtubeChannelProfile(target)
+  if (!profile) return false
+
+  const updates: Record<string, string> = {}
+  if (emptyText(row.handle) && profile.handle) updates.handle = profile.handle
+  if (emptyText(row.link)) {
+    updates.link = profile.handle
+      ? `https://www.youtube.com/@${profile.handle}`
+      : `https://www.youtube.com/channel/${profile.id}`
+  }
+  if (emptyText(row.platform)) updates.platform = 'YouTube'
+  if (profile.avatarUrl && needsFace(row.avatar_url) && profile.avatarUrl !== row.avatar_url) {
+    updates.avatar_url = profile.avatarUrl
+  }
+  if (emptyText(row.bio) && profile.description) updates.bio = profile.description.slice(0, 500)
+
+  if (Object.keys(updates).length === 0) return false
+  const { error: upErr } = await supabaseAdmin.from('vtubers').update(updates).eq('id', row.id)
+  if (upErr) {
+    console.error('hydrate youtube update', row.id, upErr.message)
+    return false
+  }
+  return true
+}
+
 async function applyHelixToRow(row: HydrateRow): Promise<boolean> {
   const platform = (row.platform ?? '').toLowerCase()
-  if (platform.includes('youtube') || platform.includes('twitter')) return false
+  if (platform.includes('youtube')) return applyYoutubeToRow(row)
+  if (platform.includes('twitter')) return false
 
   const candidates = [row.link, row.handle, row.name].filter(Boolean) as string[]
   let profile = null as Awaited<ReturnType<typeof helixUserProfile>>
@@ -66,6 +105,10 @@ async function applyHelixToRow(row: HydrateRow): Promise<boolean> {
   if (!profile?.login) {
     const fromClip = await loginFromClips(row.id, row.name)
     if (fromClip) profile = await helixUserProfile(fromClip)
+  }
+  if (!profile?.login) {
+    const fromId = loginFromId(row.id)
+    if (fromId) profile = await helixUserProfile(fromId)
   }
   if (!profile?.login && row.name) {
     const compact = String(row.name).toLowerCase().replace(/[^a-z0-9_]/g, '')
@@ -109,7 +152,7 @@ export async function hydrateEmptyVtubersFromTwitch(limit = 12): Promise<{ scann
 
   const targets = data.filter(row => {
     const platform = (row.platform ?? '').toLowerCase()
-    if (platform.includes('youtube') || platform.includes('twitter')) return false
+    if (platform.includes('twitter')) return false
     return emptyText(row.bio) || needsFace(row.avatar_url) || emptyText(row.link) || emptyText(row.handle)
   }).sort((a, b) => {
     const face = (row: HydrateRow) => (needsFace(row.avatar_url) ? 0 : 1)

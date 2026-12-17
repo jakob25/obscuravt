@@ -48,7 +48,9 @@ describe('server-composed live dossier', () => {
     expect(html).not.toContain('-world-panel')
     expect(html).not.toContain('-pictures-panel')
     expect(html).toContain('01 / 03 · Profile')
-    expect(html).toContain('/vtuber/existing/fan-corner')
+    // Fan Corner page is behind FEATURES.fanCornerPage (off): no link to it.
+    expect(html).not.toContain('/vtuber/existing/fan-corner')
+    expect(html).toContain('/cmdmi?profile=existing')
     expect(html).toContain('Submit clip')
     expect(html).not.toContain('Mara Vale')
     expect(html).not.toContain('VERIFIED SUBJECT')

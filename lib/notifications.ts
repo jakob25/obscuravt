@@ -13,6 +13,8 @@ export type NotificationType =
   | 'karaoke_open'
   | 'schedule_vote'
   | 'meme_new'
+  | 'claim_approved'
+  | 'claim_rejected'
 
 const DEFAULT_PREFS: Record<NotificationType, boolean> = {
   cmdmi_selected: true,
@@ -26,6 +28,8 @@ const DEFAULT_PREFS: Record<NotificationType, boolean> = {
   karaoke_open: true,
   schedule_vote: true,
   meme_new: true,
+  claim_approved: true,
+  claim_rejected: true,
 }
 
 async function notificationEnabled(username: string, type: NotificationType): Promise<boolean> {

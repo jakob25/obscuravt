@@ -120,7 +120,7 @@ export function FindMyOshiQuiz() {
               <div>
                 <h2 className="text-2xl font-bold text-vault-cream mb-3">Who is your Oshi?</h2>
                 <p className="text-muted-foreground leading-relaxed max-w-md mx-auto">
-                  {QUESTIONS.length} questions. We match you to creators the algorithm doesn&apos;t want you to see — by vibe, not clout.
+                  {QUESTIONS.length} questions. We match you to creators by vibe, not clout.
                 </p>
               </div>
               <Button
@@ -221,10 +221,11 @@ export function FindMyOshiQuiz() {
                         href={`/vtuber/${vtuber.id}`}
                         className="block group"
                     >
-                      <VaultPanel className="p-4 flex items-center gap-4 hover:border-vault-gold/30 transition-all"
-                      >
+                      <VaultPanel className="p-4 hover:border-vault-gold/30 transition-all">
+                        {/* VaultPanel wraps children in its own block div, so the row layout lives here */}
+                        <div className="flex items-center gap-3 sm:gap-4">
                         {/* Quiz match number (how well your answers fit), not a creator ranking */}
-                        <div aria-label={oshiMatchBadge(i)} className={`flex-shrink-0 h-8 min-w-[4.5rem] px-2 rounded-full flex items-center justify-center font-bold text-[10px] tracking-wider ${
+                        <div aria-label={oshiMatchBadge(i)} className={`flex-shrink-0 h-8 min-w-[3.75rem] sm:min-w-[4.5rem] px-1.5 sm:px-2 rounded-full flex items-center justify-center font-bold text-[10px] tracking-wider ${
                           i === 0 ? 'bg-vault-gold text-vault-deep' :
                           i === 1 ? 'bg-vault-amber/70 text-vault-deep' :
                           'bg-muted text-muted-foreground'
@@ -241,8 +242,8 @@ export function FindMyOshiQuiz() {
 
                         {/* Info */}
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-0.5">
-                            <span className="font-semibold text-vault-cream group-hover:text-vault-gold transition-colors truncate">
+                          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 mb-0.5">
+                            <span className="max-w-full font-semibold text-vault-cream group-hover:text-vault-gold transition-colors truncate">
                               {vtuber.name}
                             </span>
                             {constellation && (
@@ -260,6 +261,7 @@ export function FindMyOshiQuiz() {
                         </div>
 
                         <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-vault-gold transition-colors flex-shrink-0" />
+                        </div>
                       </VaultPanel>
                       </Link>
                     )

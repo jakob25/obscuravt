@@ -4,7 +4,7 @@ import { useEffect, useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { useAuth } from '@/lib/auth-context'
-import { normalizeRole } from '@/lib/roles'
+import { canUseCreatorTools } from '@/lib/roles'
 import { PageHeader } from '@/components/vault/page-header'
 import { VaultDivider, VaultPanel } from '@/components/vault/vault-surfaces'
 import { VaultFrame } from '@/components/vault/vault-frame'
@@ -61,13 +61,13 @@ function AnalyticsContent() {
   const [data, setData] = useState<AnalyticsData | null>(null)
   const [fetching, setFetching] = useState(false)
 
-  const role = normalizeRole(user?.role ?? null)
-  const allowed = role === 'VTuber' || role === 'Creator'
+  // Owning a claimed file opens analytics whatever the stored role is.
+  const [ownedChecked, setOwnedChecked] = useState(false)
+  const allowed = canUseCreatorTools(user?.role, profiles.length)
 
   useEffect(() => {
     if (loading) return
     if (!user) { router.push('/login'); return }
-    if (!allowed) { router.push('/'); return }
 
     fetch('/api/profiles/claimed', { credentials: 'include' })
       .then(r => r.ok ? r.json() : null)
@@ -79,9 +79,15 @@ function AnalyticsContent() {
           ? fromUrl
           : d?.activeId ?? list[0]?.id ?? null
         setActiveId(id)
+        setOwnedChecked(true)
       })
-      .catch(() => {})
-  }, [user, loading, allowed, router, searchParams])
+      .catch(() => { setOwnedChecked(true) })
+  }, [user, loading, router, searchParams])
+
+  useEffect(() => {
+    if (!ownedChecked || !user || allowed) return
+    router.push('/')
+  }, [ownedChecked, user, allowed, router])
 
   useEffect(() => {
     if (!activeId) return
