@@ -270,7 +270,7 @@ export default async function VTuberProfilePage({ params }: Props) {
                       href={liveUrl || undefined}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 my-1.5 px-2 py-0.5 rounded-pill bg-case-stamp-red text-case-paper-1 text-label font-bold tracking-[0.12em] hover:opacity-90"
+                      className="inline-flex items-center gap-1.5 my-1.5 px-2 py-0.5 rounded-sm bg-case-stamp-red text-case-paper-1 text-label font-bold tracking-[0.12em] hover:opacity-90"
                     >
                       <span className="inline-block w-1.5 h-1.5 rounded-full bg-case-paper-1 animate-pulse" aria-hidden="true" />
                       LIVE NOW
@@ -351,9 +351,9 @@ export default async function VTuberProfilePage({ params }: Props) {
                         : 0}%
                     </span>
                   </div>
-                  <div className="h-2 bg-archive-border rounded mb-1">
+                  <div className="h-2 bg-archive-border rounded-surface mb-1">
                     <div
-                      className="h-2 bg-archive-teal rounded transition-all"
+                      className="h-2 bg-archive-teal rounded-surface transition-all"
                       style={{
                         width: `${activeCmdi.goal_amount > 0
                           ? Math.min((activeCmdi.funded_amount / activeCmdi.goal_amount) * 100, 100)
