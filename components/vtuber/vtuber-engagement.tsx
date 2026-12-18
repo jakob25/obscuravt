@@ -128,7 +128,7 @@ function ActivityBlock({
 
 function OwnerChip({ label }: { label: string }) {
   return (
-    <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border border-vault-gold/40 text-vault-gold font-mono">
+    <span className="text-label uppercase tracking-wider px-1.5 py-0.5 rounded-pill border border-vault-gold/40 text-vault-gold font-mono">
       {label}
     </span>
   )
@@ -519,29 +519,29 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                 >
                   <ul className="space-y-2">
                     {pendingKaraoke.slice(0, 5).map(k => (
-                      <li key={k.id} className="flex items-center justify-between gap-2 p-2 rounded-lg border border-border/50 bg-muted/20">
+                      <li key={k.id} className="flex items-center justify-between gap-2 p-2 rounded-surface border border-border/50 bg-muted/20">
                         <div className="min-w-0">
                           <p className="text-sm text-vault-cream truncate">{k.song_title}{k.artist ? ` — ${k.artist}` : ''}</p>
-                          <p className="text-[10px] text-muted-foreground">@{k.requested_by} · {k.status}</p>
+                          <p className="text-label text-muted-foreground">@{k.requested_by} · {k.status}</p>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
                           <button
                             type="button"
                             disabled={!user}
                             onClick={() => upvoteKaraoke(k.id)}
-                            className="text-xs text-vault-gold px-2 py-1 rounded border border-vault-bronze/30 disabled:opacity-40"
+                            className="text-xs text-vault-gold px-2 py-1 rounded-control border border-vault-bronze/30 disabled:opacity-40"
                           >
                             ↑ {k.upvotes}
                           </button>
                           {isOwner && (
                             <>
                               {k.status === 'pending' && (
-                                <button type="button" onClick={() => updateKaraokeStatus(k.id, 'queued')} className="text-[10px] px-1.5 py-1 rounded bg-vault-gold/20 text-vault-gold">Queue</button>
+                                <button type="button" onClick={() => updateKaraokeStatus(k.id, 'queued')} className="text-label px-1.5 py-1 rounded-control bg-vault-gold/20 text-vault-gold">Queue</button>
                               )}
                               {k.status === 'queued' && (
-                                <button type="button" onClick={() => updateKaraokeStatus(k.id, 'done')} className="text-[10px] px-1.5 py-1 rounded bg-emerald-500/20 text-emerald-400">Done</button>
+                                <button type="button" onClick={() => updateKaraokeStatus(k.id, 'done')} className="text-label px-1.5 py-1 rounded-control bg-emerald-500/20 text-emerald-400">Done</button>
                               )}
-                              <button type="button" onClick={() => updateKaraokeStatus(k.id, 'rejected')} className="text-[10px] px-1 py-1 rounded text-red-400 hover:bg-red-500/10" title="Reject">
+                              <button type="button" onClick={() => updateKaraokeStatus(k.id, 'rejected')} className="text-label px-1 py-1 rounded-control text-red-400 hover:bg-red-500/10" title="Reject">
                                 <X className="h-3 w-3" />
                               </button>
                             </>
@@ -580,7 +580,7 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                       <button
                         type="button"
                         onClick={() => closeQaSession(openQaSession.id)}
-                        className="text-[10px] px-2 py-1 rounded border border-red-500/30 text-red-400 hover:bg-red-500/10"
+                        className="text-label px-2 py-1 rounded-control border border-red-500/30 text-red-400 hover:bg-red-500/10"
                       >
                         Close session
                       </button>
@@ -591,17 +591,17 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                   ) : (
                     <ul className="space-y-2">
                       {questions.slice(0, 6).map(q => (
-                        <li key={q.id} className={`flex items-start justify-between gap-2 p-2 rounded-lg border bg-muted/20 ${q.answered ? 'border-emerald-500/30 opacity-70' : 'border-border/60'}`}>
+                        <li key={q.id} className={`flex items-start justify-between gap-2 p-2 rounded-surface border bg-muted/20 ${q.answered ? 'border-emerald-500/30 opacity-70' : 'border-border/60'}`}>
                           <div className="min-w-0 flex-1">
                             <p className="text-sm text-vault-cream line-clamp-2">{q.question}</p>
-                            <p className="text-[10px] text-muted-foreground mt-0.5">@{q.asked_by}{q.answered ? ' · answered' : ''}</p>
+                            <p className="text-label text-muted-foreground mt-0.5">@{q.asked_by}{q.answered ? ' · answered' : ''}</p>
                           </div>
                           <div className="flex items-center gap-1 shrink-0">
                             <button
                               type="button"
                               disabled={!user || q.answered}
                               onClick={() => upvoteQuestion(q.id)}
-                              className="text-xs text-vault-gold px-2 py-1 rounded border border-vault-bronze/30 disabled:opacity-40"
+                              className="text-xs text-vault-gold px-2 py-1 rounded-control border border-vault-bronze/30 disabled:opacity-40"
                             >
                               ↑ {q.upvotes}
                             </button>
@@ -609,7 +609,7 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                               <button
                                 type="button"
                                 onClick={() => markAnswered(q.id)}
-                                className="text-[10px] px-1.5 py-1 rounded bg-emerald-500/20 text-emerald-400 flex items-center gap-0.5"
+                                className="text-label px-1.5 py-1 rounded-control bg-emerald-500/20 text-emerald-400 flex items-center gap-0.5"
                                 title="Mark answered"
                               >
                                 <Check className="h-3 w-3" />
@@ -626,9 +626,9 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                         value={newQuestion}
                         onChange={e => setNewQuestion(e.target.value)}
                         placeholder="Ask a question…"
-                        className="flex-1 h-8 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream"
+                        className="flex-1 h-8 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream"
                       />
-                      <button type="submit" className="h-8 px-3 rounded-lg bg-vault-gold text-vault-deep text-xs font-semibold">Ask</button>
+                      <button type="submit" className="h-8 px-3 rounded-control bg-vault-gold text-vault-deep text-xs font-semibold">Ask</button>
                     </form>
                   )}
                 </ActivityBlock>
@@ -697,12 +697,12 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                                 />
                               </Link>
                               <div className="p-2 flex justify-between items-center gap-1 bg-vault-deep/80">
-                                <span className="text-[10px] text-muted-foreground truncate">meme · @{item.meme.submitted_by}</span>
+                                <span className="text-label text-muted-foreground truncate">meme · @{item.meme.submitted_by}</span>
                                 <div className="flex items-center gap-2 shrink-0">
                                   <button
                                     type="button"
                                     onClick={() => copyMemeLink(item.meme.share_slug)}
-                                    className="text-[10px] text-muted-foreground hover:text-vault-gold flex items-center gap-0.5"
+                                    className="text-label text-muted-foreground hover:text-vault-gold flex items-center gap-0.5"
                                     title="Copy share link"
                                   >
                                     <Link2 className="h-3 w-3" />
@@ -730,13 +730,13 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                             <div>
                               <img src={item.art.image_url} alt="Fan art" className="w-full object-cover" />
                               <div className="p-2 bg-vault-deep/80 space-y-0.5">
-                                <span className="text-[10px] text-muted-foreground block">fan art · {item.art.submitted_by}</span>
+                                <span className="text-label text-muted-foreground block">fan art · {item.art.submitted_by}</span>
                                 {item.art.twitter_url && (
                                   <a
                                     href={item.art.twitter_url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-[10px] text-vault-gold hover:underline block truncate"
+                                    className="text-label text-vault-gold hover:underline block truncate"
                                   >
                                     view on X →
                                   </a>
@@ -786,15 +786,15 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                         value={memeUrl}
                         onChange={e => setMemeUrl(e.target.value)}
                         placeholder="Or paste image URL"
-                        className="flex-1 h-9 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream"
+                        className="flex-1 h-9 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream"
                       />
                       <input
                         value={memeCaption}
                         onChange={e => setMemeCaption(e.target.value)}
                         placeholder="Caption (optional)"
-                        className="flex-1 h-9 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream"
+                        className="flex-1 h-9 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream"
                       />
-                      <button type="submit" disabled={!memeUrl.trim()} className="h-9 px-4 rounded-lg bg-vault-gold text-vault-deep text-sm font-semibold disabled:opacity-50">
+                      <button type="submit" disabled={!memeUrl.trim()} className="h-9 px-4 rounded-control bg-vault-gold text-vault-deep text-sm font-semibold disabled:opacity-50">
                         Post meme
                       </button>
                     </div>
@@ -829,12 +829,12 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                         value={qaTitle}
                         onChange={e => setQaTitle(e.target.value)}
                         placeholder="New Q&A session title"
-                        className="flex-1 h-9 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream"
+                        className="flex-1 h-9 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream"
                       />
                       <button
                         type="button"
                         onClick={createQaSession}
-                        className="h-9 px-3 rounded-lg bg-vault-gold text-vault-deep text-sm font-semibold flex items-center gap-1"
+                        className="h-9 px-3 rounded-control bg-vault-gold text-vault-deep text-sm font-semibold flex items-center gap-1"
                       >
                         <Plus className="h-3.5 w-3.5" />Open session
                       </button>
@@ -859,15 +859,15 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                       value={songTitle}
                       onChange={e => setSongTitle(e.target.value)}
                       placeholder="Song title"
-                      className="flex-1 h-9 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream"
+                      className="flex-1 h-9 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream"
                     />
                     <input
                       value={songArtist}
                       onChange={e => setSongArtist(e.target.value)}
                       placeholder="Artist"
-                      className="flex-1 h-9 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream"
+                      className="flex-1 h-9 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream"
                     />
-                    <button type="submit" className="h-9 px-4 rounded-lg bg-vault-gold text-vault-deep text-sm font-semibold">
+                    <button type="submit" className="h-9 px-4 rounded-control bg-vault-gold text-vault-deep text-sm font-semibold">
                       Request
                     </button>
                   </form>
@@ -877,10 +877,10 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                 {karaoke.length > 0 ? (
                   <ul className="space-y-2">
                     {karaoke.map(k => (
-                      <li key={k.id} className={`flex items-center justify-between gap-2 p-2 rounded-lg border ${k.status === 'done' || k.status === 'rejected' ? 'border-border/30 opacity-50' : 'border-border/50 bg-muted/20'}`}>
+                      <li key={k.id} className={`flex items-center justify-between gap-2 p-2 rounded-surface border ${k.status === 'done' || k.status === 'rejected' ? 'border-border/30 opacity-50' : 'border-border/50 bg-muted/20'}`}>
                         <div className="min-w-0">
                           <p className="text-sm text-vault-cream truncate">{k.song_title}{k.artist ? ` — ${k.artist}` : ''}</p>
-                          <p className="text-[10px] text-muted-foreground">@{k.requested_by} · {k.status}</p>
+                          <p className="text-label text-muted-foreground">@{k.requested_by} · {k.status}</p>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
                           {(k.status === 'pending' || k.status === 'queued') && (
@@ -888,19 +888,19 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                               type="button"
                               disabled={!user}
                               onClick={() => upvoteKaraoke(k.id)}
-                              className="text-xs text-vault-gold px-2 py-1 rounded border border-vault-bronze/30 disabled:opacity-40"
+                              className="text-xs text-vault-gold px-2 py-1 rounded-control border border-vault-bronze/30 disabled:opacity-40"
                             >
                               ↑ {k.upvotes}
                             </button>
                           )}
                           {isOwner && k.status === 'pending' && (
-                            <button type="button" onClick={() => updateKaraokeStatus(k.id, 'queued')} className="text-[10px] px-1.5 py-1 rounded bg-vault-gold/20 text-vault-gold">Queue</button>
+                            <button type="button" onClick={() => updateKaraokeStatus(k.id, 'queued')} className="text-label px-1.5 py-1 rounded-control bg-vault-gold/20 text-vault-gold">Queue</button>
                           )}
                           {isOwner && k.status === 'queued' && (
-                            <button type="button" onClick={() => updateKaraokeStatus(k.id, 'done')} className="text-[10px] px-1.5 py-1 rounded bg-emerald-500/20 text-emerald-400">Done</button>
+                            <button type="button" onClick={() => updateKaraokeStatus(k.id, 'done')} className="text-label px-1.5 py-1 rounded-control bg-emerald-500/20 text-emerald-400">Done</button>
                           )}
                           {isOwner && (k.status === 'pending' || k.status === 'queued') && (
-                            <button type="button" onClick={() => updateKaraokeStatus(k.id, 'rejected')} className="p-1 text-red-400 hover:bg-red-500/10 rounded">
+                            <button type="button" onClick={() => updateKaraokeStatus(k.id, 'rejected')} className="p-1 text-red-400 hover:bg-red-500/10 rounded-control">
                               <X className="h-3 w-3" />
                             </button>
                           )}
@@ -930,7 +930,7 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                     <select
                       value={voteDay}
                       onChange={e => setVoteDay(Number(e.target.value))}
-                      className="w-full h-9 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream"
+                      className="w-full h-9 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream"
                     >
                       {DAYS.map((d, i) => <option key={d} value={i}>{d}</option>)}
                     </select>
@@ -939,16 +939,16 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                         type="time"
                         value={voteTime}
                         onChange={e => setVoteTime(e.target.value)}
-                        className="flex-1 h-9 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream"
+                        className="flex-1 h-9 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream"
                       />
                       <input
                         value={voteLabel}
                         onChange={e => setVoteLabel(e.target.value)}
                         placeholder="Label (optional)"
-                        className="flex-1 h-9 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream"
+                        className="flex-1 h-9 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream"
                       />
                     </div>
-                    <button type="submit" className="h-9 px-4 rounded-lg bg-vault-gold text-vault-deep text-sm font-semibold">
+                    <button type="submit" className="h-9 px-4 rounded-control bg-vault-gold text-vault-deep text-sm font-semibold">
                       Propose time
                     </button>
                   </form>
@@ -958,19 +958,19 @@ export function VTuberEngagement({ vtuberId, vtuberName, claimedBy }: Props) {
                 {scheduleProposals.length > 0 ? (
                   <ul className="space-y-2">
                     {scheduleProposals.map(p => (
-                      <li key={p.id} className="flex items-center justify-between gap-2 p-2 rounded-lg bg-muted/20 border border-border/50">
+                      <li key={p.id} className="flex items-center justify-between gap-2 p-2 rounded-surface bg-muted/20 border border-border/50">
                         <div className="min-w-0">
                           <p className="text-sm text-vault-cream">
                             {p.dayLabel} {formatTime12h(p.proposed_time)}
                             {p.label ? ` · ${p.label}` : ''}
                           </p>
-                          <p className="text-[10px] text-muted-foreground">by @{p.created_by}</p>
+                          <p className="text-label text-muted-foreground">by @{p.created_by}</p>
                         </div>
                         <button
                           type="button"
                           disabled={!user}
                           onClick={() => voteForProposal(p.id)}
-                          className="text-xs text-vault-gold disabled:opacity-40 shrink-0 px-2 py-1 rounded border border-vault-bronze/30"
+                          className="text-xs text-vault-gold disabled:opacity-40 shrink-0 px-2 py-1 rounded-control border border-vault-bronze/30"
                         >
                           ↑ {p.votes}
                         </button>

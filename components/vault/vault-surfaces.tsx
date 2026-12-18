@@ -71,21 +71,18 @@ export function DossierFrame({
 
 /**
  * The warm aged-paper case folder that sits inside a DossierFrame.
- * Holds the photo slot, typewriter fields, optional classified stamp,
- * and a coffee stain. Composition only — no data fetching.
+ * Holds the photo slot, typewriter fields, and an optional classified stamp. Composition only — no data fetching.
  */
 export function CaseFolder({
   children,
   className,
   stampLabel,
   stampSub,
-  showStain = true,
 }: {
   children: React.ReactNode
   className?: string
   stampLabel?: string
   stampSub?: string
-  showStain?: boolean
 }) {
   return (
     <div className={cn('case-folder', className)}>
@@ -96,7 +93,6 @@ export function CaseFolder({
         </div>
       )}
       {children}
-      {showStain && <div className="case-stain" aria-hidden />}
     </div>
   )
 }
@@ -132,7 +128,7 @@ export function CasePhoto({
           )}
         </div>
         {caption && (
-          <div className="font-mono text-[10px] text-center mt-2 tracking-wide text-[var(--case-ink-dim)]">
+          <div className="font-mono text-label text-center mt-2 tracking-wide text-[var(--case-ink-dim)]">
             {caption}
           </div>
         )}
@@ -235,7 +231,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        'stat-card rounded-lg border border-border/50 bg-muted/20 p-3',
+        'stat-card rounded-surface border border-border/50 bg-muted/20 p-3',
         featured && 'stat-card-featured md:col-span-2',
         className,
       )}

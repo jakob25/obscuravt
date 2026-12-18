@@ -30,7 +30,7 @@ export function NeedsHelpContribute({ vtuberId, vtuberName, needsHelp, missing =
 
   if (done) {
     return (
-      <div className="mb-6 rounded-lg border border-vault-gold/40 bg-vault-gold/10 p-4 flex items-center gap-3">
+      <div className="mb-6 rounded-surface border border-vault-gold/40 bg-vault-gold/10 p-4 flex items-center gap-3">
         <CheckCircle className="h-5 w-5 text-vault-gold flex-shrink-0" />
         <p className="text-sm text-vault-cream">
           Thanks — you helped fill out <span className="font-semibold">{vtuberName}</span>.
@@ -40,7 +40,7 @@ export function NeedsHelpContribute({ vtuberId, vtuberName, needsHelp, missing =
   }
 
   return (
-    <div className="mb-6 rounded-lg border border-vault-gold/30 bg-vault-gold/5 p-4 space-y-3">
+    <div className="mb-6 rounded-surface border border-vault-gold/30 bg-vault-gold/5 p-4 space-y-3">
       <div className="flex items-start gap-3">
         <HandHelping className="h-5 w-5 text-vault-gold flex-shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
@@ -49,7 +49,7 @@ export function NeedsHelpContribute({ vtuberId, vtuberName, needsHelp, missing =
             {vtuberName} was added from a clip and still has almost no details. Signed-in fans can fill in the blanks.
           </p>
           {missing.length > 0 && (
-            <ul className="mt-2 text-[11px] text-vault-gold/80 space-y-0.5">
+            <ul className="mt-2 text-label text-vault-gold/80 space-y-0.5">
               {missing.map(item => (
                 <li key={item}>Missing: {item}</li>
               ))}
@@ -133,7 +133,7 @@ export function NeedsHelpContribute({ vtuberId, vtuberName, needsHelp, missing =
               <select
                 value={platform}
                 onChange={e => setPlatform(e.target.value)}
-                className="w-full px-3 py-2 rounded-md bg-muted/30 border border-border text-vault-cream text-sm"
+                className="w-full px-3 py-2 rounded-control bg-muted/30 border border-border text-vault-cream text-sm"
               >
                 <option value="Twitch">Twitch</option>
                 <option value="YouTube">YouTube</option>

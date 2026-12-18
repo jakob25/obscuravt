@@ -81,7 +81,7 @@ export function AddToCircleButton({ vtuberId, vtuberName }: Props) {
         type="button"
         onClick={toggle}
         disabled={loading}
-        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-semibold border transition-colors disabled:opacity-60 ${
+        className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-control text-sm font-semibold border transition-colors disabled:opacity-60 ${
           inCircle
             ? 'bg-vault-gold/15 border-vault-gold/40 text-vault-gold hover:bg-vault-gold/25'
             : 'border-border text-vault-cream hover:border-vault-gold/40 hover:text-vault-gold'
@@ -89,8 +89,8 @@ export function AddToCircleButton({ vtuberId, vtuberName }: Props) {
       >
         {loading ? '…' : inCircle ? 'In your Circle' : 'Add to Circle'}
       </button>
-      <span className="text-[10px] text-muted-foreground">{count}/{MAX_CIRCLE_SIZE} in Circle</span>
-      {message && <p className="text-[10px] text-vault-gold max-w-[160px]">{message}</p>}
+      <span className="text-label text-muted-foreground">{count}/{MAX_CIRCLE_SIZE} in Circle</span>
+      {message && <p className="text-label text-vault-gold max-w-[160px]">{message}</p>}
     </div>
   )
 }

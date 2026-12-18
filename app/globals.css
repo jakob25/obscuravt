@@ -63,6 +63,19 @@
   --font-govt-italic: 'Govt Agent BB Italic', 'Govt Agent BB', var(--font-space-grotesk), sans-serif;
   --font-archive: 'Archive Stamp', var(--font-space-grotesk), sans-serif;
   --font-stamp: 'Top Secret Stamp', var(--font-space-grotesk), sans-serif;
+
+  /* Locked type scale (polish pass, Dec 17): six sizes, nothing below 12px. */
+  --type-label: 0.75rem;    /* 12px — small labels, stamps, meta */
+  --type-body: 0.875rem;    /* 14px — body copy, list rows */
+  --type-lead: 1rem;        /* 16px — lead copy, section text */
+  --type-title: 1.25rem;    /* 20px — card and section titles */
+  --type-heading: 1.75rem;  /* 28px — page headings */
+  --type-display: 2.5rem;   /* 40px — hero / slogan */
+
+  /* Locked corner system: sharp archive surfaces, slight curve on controls, pills only for avatars and small tags. */
+  --corner-surface: 0px;
+  --corner-control: 6px;
+  --corner-pill: 9999px;
 }
 
 @font-face {
@@ -132,6 +145,15 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --radius-surface: var(--corner-surface);
+  --radius-control: var(--corner-control);
+  --radius-pill: var(--corner-pill);
+  --text-label: var(--type-label);
+  --text-body: var(--type-body);
+  --text-lead: var(--type-lead);
+  --text-title: var(--type-title);
+  --text-heading: var(--type-heading);
+  --text-display: var(--type-display);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -579,7 +601,7 @@ html.light {
   position: relative;
   margin: 18px 20px 20px;
   padding: 24px;
-  border-radius: 2px;
+  border-radius: var(--corner-surface);
   background:
     repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.025) 0px, rgba(0, 0, 0, 0.025) 1px, transparent 1px, transparent 26px),
     linear-gradient(135deg, var(--case-paper-1) 0%, var(--case-paper-2) 45%, var(--case-paper-3) 100%);
@@ -591,7 +613,7 @@ html.light {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 2px;
+  border-radius: var(--corner-surface);
   pointer-events: none;
   background-image:
     radial-gradient(circle at 18% 30%, rgba(110, 80, 30, 0.10) 0%, transparent 12%),
@@ -721,35 +743,6 @@ html.light {
   color: transparent;
   border-radius: 1px;
   user-select: none;
-}
-
-/* ── Coffee ring stain — layered, irregular, not a flat circle ── */
-.case-stain {
-  position: absolute;
-  bottom: 12px;
-  right: 22px;
-  width: 70px;
-  height: 62px;
-  pointer-events: none;
-  border-radius: 50%;
-  transform: rotate(-6deg) scaleX(1.08);
-  background:
-    radial-gradient(ellipse 70% 65% at 50% 50%, transparent 54%, rgba(101, 66, 24, 0.30) 58%, rgba(120, 80, 32, 0.42) 63%, rgba(95, 60, 20, 0.20) 68%, transparent 74%),
-    radial-gradient(ellipse 62% 58% at 47% 45%, rgba(150, 110, 55, 0.10) 0%, transparent 70%);
-  filter: blur(0.4px);
-  mix-blend-mode: multiply;
-}
-
-.case-stain::after {
-  content: '';
-  position: absolute;
-  top: 8%;
-  left: 14%;
-  width: 30%;
-  height: 22%;
-  background: radial-gradient(ellipse, rgba(120, 82, 30, 0.38) 0%, transparent 75%);
-  border-radius: 50%;
-  transform: rotate(20deg);
 }
 
 /* ── Archive footer ── */
@@ -1489,7 +1482,7 @@ html.light {
     repeating-linear-gradient(0deg, rgba(0,0,0,0.025) 0 1px, transparent 1px 26px),
     linear-gradient(160deg, #f4efe2 0%, var(--case-paper-1) 60%, var(--case-paper-2) 100%);
   border: 1px solid rgba(90, 79, 46, 0.35);
-  border-radius: 2px;
+  border-radius: var(--corner-surface);
   min-height: 280px;
   padding: 18px 16px 16px;
   color: var(--case-ink);

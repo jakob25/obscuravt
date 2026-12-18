@@ -66,7 +66,7 @@ export default async function VTuberProfilePage({ params }: Props) {
       <div className="min-h-screen">
         <div className="container mx-auto px-4 py-8 max-w-6xl">
           <PageBackNav fallbackHref="/discover" label="Back to Star Map" className="mb-8" />
-          <div className="archive-shell rounded-lg border-2 border-[#1e3a4a] p-8 text-center text-[#c9d9df]">
+          <div className="archive-shell rounded-surface border-2 border-[#1e3a4a] p-8 text-center text-[#c9d9df]">
             Vault data is temporarily unavailable while Supabase is not configured.
           </div>
         </div>
@@ -270,7 +270,7 @@ export default async function VTuberProfilePage({ params }: Props) {
                       href={liveUrl || undefined}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 my-1.5 px-2 py-0.5 rounded-sm bg-case-stamp-red text-case-paper-1 text-[11px] font-bold tracking-[0.12em] hover:opacity-90"
+                      className="inline-flex items-center gap-1.5 my-1.5 px-2 py-0.5 rounded-pill bg-case-stamp-red text-case-paper-1 text-label font-bold tracking-[0.12em] hover:opacity-90"
                     >
                       <span className="inline-block w-1.5 h-1.5 rounded-full bg-case-paper-1 animate-pulse" aria-hidden="true" />
                       LIVE NOW
@@ -289,7 +289,7 @@ export default async function VTuberProfilePage({ params }: Props) {
               </div>
               <div className={styles.notes}>
                 <CreatorOverview id={vtuber.id} />
-                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-case-teal mb-1.5">
+                <div className="font-mono text-label uppercase tracking-[0.1em] text-case-teal mb-1.5">
                   FIELD NOTES
                 </div>
                 <p className="text-[13.5px] leading-relaxed text-[var(--case-ink)]">
@@ -342,7 +342,7 @@ export default async function VTuberProfilePage({ params }: Props) {
               <div className="section-label mb-3 text-case-link">CHAT MADE ME DO IT</div>
 
               {activeCmdi ? (
-                <div className="bg-vault-deep border border-archive-border rounded p-4">
+                <div className="bg-vault-deep border border-archive-border rounded-surface p-4">
                   <div className="flex justify-between text-sm mb-2">
                     <span>{activeCmdi.title}</span>
                     <span className="text-archive-cyan-dim font-medium">
@@ -376,7 +376,7 @@ export default async function VTuberProfilePage({ params }: Props) {
             </div>
 
             <div className={styles.lowerCards}>
-              <div className="bg-case-paper-1 border border-case-ink-dim/30 rounded p-4">
+              <div className="bg-case-paper-1 border border-case-ink-dim/30 rounded-surface p-4">
                 <div className="section-label mb-3 text-case-stamp-red">SCHEDULE / LAST STREAM</div>
                 <div className="text-sm space-y-1">
                   {liveNow && (
@@ -412,7 +412,7 @@ export default async function VTuberProfilePage({ params }: Props) {
                 </div>
               </div>
 
-              <div className="bg-case-paper-1 border border-case-ink-dim/30 rounded p-4">
+              <div className="bg-case-paper-1 border border-case-ink-dim/30 rounded-surface p-4">
                 <div className="section-label mb-3 text-case-teal">BETS</div>
 
                 {openBets.length > 0 ? (

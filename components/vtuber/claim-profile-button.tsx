@@ -26,7 +26,7 @@ export function ClaimProfileButton({ vtuberId, claimedBy, approved = true, varia
       <Link
         href={`/claim?file=${encodeURIComponent(vtuberId)}`}
         data-testid="claim-top"
-        className="inline-flex items-center rounded-md border border-vault-gold/60 px-3 py-1.5 text-xs font-semibold tracking-wider text-vault-gold hover:bg-vault-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.97]"
+        className="inline-flex items-center rounded-control border border-vault-gold/60 px-3 py-1.5 text-xs font-semibold tracking-wider text-vault-gold hover:bg-vault-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.97]"
       >
         {CREATOR_WAY_IN.claimTop}
       </Link>
@@ -40,7 +40,7 @@ export function ClaimProfileButton({ vtuberId, claimedBy, approved = true, varia
           <button
             type="button"
             onClick={() => setEditing(o => !o)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-vault-gold/60 px-3 py-1.5 text-xs font-semibold tracking-wider text-vault-gold hover:bg-vault-gold/10"
+            className="inline-flex items-center gap-1.5 rounded-control border border-vault-gold/60 px-3 py-1.5 text-xs font-semibold tracking-wider text-vault-gold hover:bg-vault-gold/10"
           >
             <Pencil className="h-3.5 w-3.5" />
             {editing ? 'Close' : 'Edit'}
@@ -70,7 +70,7 @@ export function ClaimProfileButton({ vtuberId, claimedBy, approved = true, varia
         <p className="text-xs text-amber-400 flex items-center gap-1.5">
           <Clock className="h-3.5 w-3.5" /> Pending admin approval
         </p>
-        <Link href="/nominator" className="text-[10px] text-vault-gold hover:underline">
+        <Link href="/nominator" className="text-label text-vault-gold hover:underline">
           Nomination status →
         </Link>
       </div>
@@ -80,7 +80,7 @@ export function ClaimProfileButton({ vtuberId, claimedBy, approved = true, varia
     return (
       <Link
         href={`/claim?file=${encodeURIComponent(vtuberId)}`}
-        className="inline-flex items-center rounded-md border border-vault-gold/60 px-3 py-1.5 text-xs font-semibold tracking-wider text-vault-gold hover:bg-vault-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.97]"
+        className="inline-flex items-center rounded-control border border-vault-gold/60 px-3 py-1.5 text-xs font-semibold tracking-wider text-vault-gold hover:bg-vault-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.97]"
       >
         {DOSSIER.claimCta}
       </Link>

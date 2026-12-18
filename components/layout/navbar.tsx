@@ -37,7 +37,7 @@ const moreItems = [
   { href: '/discovery-games', label: 'Discovery Games', icon: Gamepad2    },
   { href: '/silhouette',    label: 'Who Is This?',   icon: Eye            },
   ...(FEATURES.craneGame ? [{ href: '/crane', label: 'Vault Crane', icon: Gift }] : []),
-  { href: '/forums',        label: 'Forums',         icon: MessageSquare  },
+  ...(FEATURES.forums ? [{ href: '/forums',        label: 'Forums',         icon: MessageSquare  }] : []),
 ]
 
 // Tailwind md breakpoint — desktop nav shows, mobile menu must stay closed

@@ -18,7 +18,7 @@ export function DossierClipSubmit({ vtuberId, vtuberName }: { vtuberId: string; 
           + SUBMIT CLIP
         </button>
       ) : (
-        <div className="bg-vault-deep border border-archive-border rounded p-4">
+        <div className="bg-vault-deep border border-archive-border rounded-surface p-4">
           <ClipSubmitForm
             prefillVtuberId={vtuberId}
             prefillName={vtuberName}

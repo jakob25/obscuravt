@@ -108,25 +108,25 @@ export function StreamPredictions({ vtuberId, vtuberName, isOwner, hideIntro, st
           <button
             type="button"
             onClick={() => setShowForm(s => !s)}
-            className="flex items-center gap-1.5 h-8 px-3 rounded-lg border border-vault-gold/40 text-vault-gold text-xs font-semibold hover:bg-vault-gold/10 cursor-pointer"
+            className="flex items-center gap-1.5 h-8 px-3 rounded-control border border-vault-gold/40 text-vault-gold text-xs font-semibold hover:bg-vault-gold/10 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" /> New prediction
           </button>
           {showForm && (
-            <form onSubmit={createPrediction} className="space-y-2 p-3 rounded-lg border border-border/60 bg-muted/20">
+            <form onSubmit={createPrediction} className="space-y-2 p-3 rounded-surface border border-border/60 bg-muted/20">
               {error && <p className="text-xs text-red-400">{error}</p>}
               <input
                 value={title}
                 onChange={e => setTitle(e.target.value)}
                 placeholder='e.g. "Will they beat the boss tonight?"'
                 required
-                className="w-full h-9 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream"
+                className="w-full h-9 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream"
               />
               <div className="flex gap-2">
-                <input value={optA} onChange={e => setOptA(e.target.value)} className="flex-1 h-9 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream" />
-                <input value={optB} onChange={e => setOptB(e.target.value)} className="flex-1 h-9 px-3 rounded-lg bg-muted/30 border border-border text-sm text-vault-cream" />
+                <input value={optA} onChange={e => setOptA(e.target.value)} className="flex-1 h-9 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream" />
+                <input value={optB} onChange={e => setOptB(e.target.value)} className="flex-1 h-9 px-3 rounded-control bg-muted/30 border border-border text-sm text-vault-cream" />
               </div>
-              <button type="submit" className="h-9 px-4 rounded-lg bg-vault-gold text-vault-deep text-sm font-semibold cursor-pointer">Post</button>
+              <button type="submit" className="h-9 px-4 rounded-control bg-vault-gold text-vault-deep text-sm font-semibold cursor-pointer">Post</button>
             </form>
           )}
         </>
@@ -148,7 +148,7 @@ export function StreamPredictions({ vtuberId, vtuberName, isOwner, hideIntro, st
           <BetSlip key={p.id} className="space-y-2">
             <div className="flex items-start justify-between gap-2">
               <p className="text-sm font-medium text-vault-cream">{p.title}</p>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-muted/50 text-muted-foreground shrink-0">{p.status}</span>
+              <span className="text-label px-2 py-0.5 rounded-pill bg-muted/50 text-muted-foreground shrink-0">{p.status}</span>
             </div>
 
             <div className="space-y-1.5">
@@ -162,7 +162,7 @@ export function StreamPredictions({ vtuberId, vtuberName, isOwner, hideIntro, st
                     type="button"
                     disabled={!clickable}
                     onClick={() => clickable && setSelected(s => ({ ...s, [p.id]: isSel ? null : opt.label }))}
-                    className={`w-full text-left rounded-lg px-1 py-0.5 transition-all cursor-pointer disabled:cursor-default ${
+                    className={`w-full text-left rounded-control px-1 py-0.5 transition-all cursor-pointer disabled:cursor-default ${
                       isSel ? 'ring-1 ring-vault-gold bg-vault-gold/5' : clickable ? 'hover:bg-vault-bronze/10' : ''
                     }`}
                   >
@@ -181,14 +181,14 @@ export function StreamPredictions({ vtuberId, vtuberName, isOwner, hideIntro, st
                 <button
                   type="button"
                   onClick={() => setMode(m => ({ ...m, [p.id]: activeMode === 'place' ? null : 'place' }))}
-                  className="flex-1 flex items-center justify-center h-8 rounded-lg text-xs font-semibold border border-vault-gold/30 text-vault-gold hover:bg-vault-gold/10 cursor-pointer"
+                  className="flex-1 flex items-center justify-center h-8 rounded-control text-xs font-semibold border border-vault-gold/30 text-vault-gold hover:bg-vault-gold/10 cursor-pointer"
                 >
                   Wager
                 </button>
                 <button
                   type="button"
                   onClick={() => setMode(m => ({ ...m, [p.id]: activeMode === 'vote' ? null : 'vote' }))}
-                  className="flex-1 flex items-center justify-center h-8 rounded-lg text-xs font-semibold border border-border text-vault-cream hover:bg-muted/40 cursor-pointer"
+                  className="flex-1 flex items-center justify-center h-8 rounded-control text-xs font-semibold border border-border text-vault-cream hover:bg-muted/40 cursor-pointer"
                 >
                   Vote
                 </button>
@@ -202,7 +202,7 @@ export function StreamPredictions({ vtuberId, vtuberName, isOwner, hideIntro, st
                   type="button"
                   disabled={!sel || busyId === p.id}
                   onClick={() => placeBet(p.id)}
-                  className="h-8 px-3 rounded-lg bg-vault-gold text-vault-deep text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                  className="h-8 px-3 rounded-control bg-vault-gold text-vault-deep text-xs font-semibold disabled:opacity-50 cursor-pointer"
                 >
                   {busyId === p.id ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Confirm'}
                 </button>
@@ -214,7 +214,7 @@ export function StreamPredictions({ vtuberId, vtuberName, isOwner, hideIntro, st
                 type="button"
                 disabled={!sel || busyId === p.id}
                 onClick={() => castVote(p.id)}
-                className="w-full h-8 rounded-lg border border-vault-bronze/40 text-vault-cream text-xs font-medium disabled:opacity-50 cursor-pointer"
+                className="w-full h-8 rounded-control border border-vault-bronze/40 text-vault-cream text-xs font-medium disabled:opacity-50 cursor-pointer"
               >
                 {sel ? `Vote: "${sel}"` : 'Select an outcome above'}
               </button>

@@ -6,6 +6,7 @@ import { PulseSectionShell } from '@/components/landing/pulse-section-shell'
 import { StartHere } from '@/components/landing/start-here'
 import { VtuberClaimLine } from '@/components/landing/vtuber-claim-line'
 import { HOME_HERO } from '@/lib/site-copy'
+import { FEATURES } from '@/lib/features'
 import { supabaseAdmin } from '@/lib/supabase'
 import { approvedCreatorCount } from '@/lib/creator-count'
 import { resolveClipThumbnail } from '@/lib/embed-utils'
@@ -458,7 +459,7 @@ export default async function PulseFeed() {
               </PulseSectionShell>
             )}
 
-            {posts.length > 0 && (
+            {FEATURES.forums && posts.length > 0 && (
               <PulseSectionShell accent="from-sky-500/40 via-sky-500/15 to-transparent" staggerIndex={5}>
                 <SectionHeader icon={MessageSquare} title="From the Forums" href="/forums" />
                 <div className="space-y-2">

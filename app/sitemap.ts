@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { supabase } from '@/lib/supabase'
+import { FEATURES } from '@/lib/features'
 
 // Live domain per README ("Live: https://obscuravt.com") and the existing 'obscuravt.com' fallback in lib/embed-utils.ts.
 const SITE_URL = 'https://obscuravt.com'
@@ -9,7 +10,7 @@ export const revalidate = 86400
 // Public pages anyone can open without signing in. /leaderboard stays (fan leaderboard, approved Nov 9).
 const PUBLIC_PAGES = [
   '', '/clips', '/search', '/discover', '/schedule', '/leaderboard', '/help', '/resources',
-  '/find-my-oshi', '/nominator', '/claim', '/bets', '/forums', '/weekly', '/fan-art', '/discovery-games',
+  '/find-my-oshi', '/nominator', '/claim', '/bets', ...(FEATURES.forums ? ['/forums'] : []), '/weekly', '/fan-art', '/discovery-games',
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
