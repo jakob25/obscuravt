@@ -13,6 +13,8 @@ export const FEATURES = {
    * The working idea board is /cmdmi?profile=<id>.
    */
   fanCornerPage: false,
+  /** Forums (/forums and /forums/[clusterId]). Hidden from the More menu, the homepage "From the Forums" block and the sitemap; routes return 404. Posts and tables are untouched. */
+  forums: false,
 } as const
 
 export type FeatureKey = keyof typeof FEATURES
