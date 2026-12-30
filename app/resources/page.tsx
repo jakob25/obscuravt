@@ -13,6 +13,7 @@ const STREAM_TOOLS: GameResource[] = [
   { name: 'Warudo', description: 'Node-based overlay engine for reactive alerts, widgets, and stream effects.', link: 'https://warudo.app/', tags: ['overlays', 'alerts', 'widgets'] },
   { name: 'StreamElements / Streamlabs', description: 'Alerts, overlays, tipping, and bot commands in one dashboard.', link: 'https://streamelements.com/', tags: ['alerts', 'monetization', 'bots'] },
   { name: 'Lalal.ai Voice Clean', description: 'AI noise suppression for cleaner mic audio without a pricey interface.', link: 'https://www.lalal.ai/', tags: ['audio', 'noise gate'] },
+  { name: 'Elitesand Pro — Live Stage', description: 'Free, open-source Windows tool for singing streams: put your Live2D model on 15 3D stages via VTube Studio, with Auto Director cameras, music-driven lights, and synced lyrics.', link: 'https://github.com/z22115554/elitesand-pro', tags: ['free', 'Windows', 'Live2D'] },
 ]
 
 const DEBUT_CHECKLIST: string[] = [
