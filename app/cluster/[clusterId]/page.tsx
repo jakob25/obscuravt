@@ -11,6 +11,7 @@ import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/og/page-meta'
 import { getClusterShare } from '@/lib/og/cluster-share'
 import { withYoutubeAvatars } from '@/lib/youtube-avatar'
+import { VarietyCreatorGrid } from '@/components/cluster/variety-creator-grid'
 
 const supabase = getSupabaseClient()
 
@@ -35,6 +36,7 @@ interface CreatorRow {
   id: string
   name: string
   avatar_url: string | null
+  tags?: string[] | null
 }
 
 interface FanArtRow {
@@ -84,7 +86,7 @@ export default async function ClusterContentWallPage({ params }: ClusterPageProp
       .maybeSingle<ContentWallRow>(),
     supabase
       .from('vtubers')
-      .select('id, name, avatar_url, platform, link, handle')
+      .select('id, name, avatar_url, platform, link, handle, tags')
       .eq('approved', true)
       .contains('tags', [clusterId])
       .order('name'),
@@ -211,10 +213,19 @@ export default async function ClusterContentWallPage({ params }: ClusterPageProp
               </div>
               {orderedCreators.length === 0 ? (
                 <VaultFrame className="p-6 text-sm text-muted-foreground">No creators have been filed under this cluster yet.</VaultFrame>
+              ) : cluster.id === 'clust_variety' ? (
+                <VarietyCreatorGrid
+                  creators={orderedCreators.map((creator) => ({
+                    id: creator.id,
+                    name: creator.name,
+                    avatar_url: creator.avatar_url,
+                    tags: Array.isArray(creator.tags) ? creator.tags : [],
+                  }))}
+                />
               ) : (
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {orderedCreators.map((creator) => (
-                    <Link key={creator.id} href={`/vtuber/${creator.id}`} className="rounded border border-border/70 bg-black/20 p-3 transition-colors hover:border-vault-gold/50 hover:bg-black/30">
+                    <Link key={creator.id} href={`/vtuber/${creator.id}`} className="rounded-surface border border-border/70 bg-black/20 p-3 transition-colors hover:border-vault-gold/50 hover:bg-black/30">
                       <div className="flex items-center gap-3">
                         <img src={creator.avatar_url || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${encodeURIComponent(creator.id)}`} alt={creator.name} className="h-10 w-10 rounded-full border border-vault-gold/30 object-cover" />
                         <div className="min-w-0">
