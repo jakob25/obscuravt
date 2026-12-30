@@ -21,7 +21,7 @@ const MIN_ZOOM = 0.4
 const LABEL_FONT = '700 16px "Space Grotesk", sans-serif'
 const MAX_ZOOM = 5
 
-export function StarMap() {
+export function StarMap({ hideOverlaysOnPhone = false }: { hideOverlaysOnPhone?: boolean }) {
   const { vtubers, constellations, loading, error, reload } = useStarMapData()
   const router = useRouter()
 
@@ -42,6 +42,8 @@ export function StarMap() {
   // Initial fit only: stop re-fitting once the viewer pans, zooms or taps into a cluster.
   const fittingRef = useRef(false)
   const userMovedRef = useRef(false)
+  const animRafRef = useRef<number | null>(null)
+  const [hasMoved, setHasMoved] = useState(false)
 
   // Only use React state for things that affect overlay UI
   const [dimensions, setDimensions] = useState({ width: 900, height: 400 })
@@ -72,9 +74,10 @@ export function StarMap() {
     const positions: StarPosition[] = []
     constellations.forEach(c => {
       const members = getVTubersByConstellationLive(vtubers, c.id)
+      const GOLDEN_ANGLE = 2.399963229728653
       members.forEach((vtuber, i) => {
-        const angle = (i / Math.max(members.length, 1)) * Math.PI * 2 + i * 0.42
-        const radius = 55 + (i % 3) * 32
+        const angle = i * GOLDEN_ANGLE
+        const radius = members.length === 1 ? 0 : 40 + Math.sqrt(i + 0.5) * 26
         positions.push({
           vtuber,
           x: c.position.x + Math.cos(angle) * radius,
@@ -106,7 +109,7 @@ export function StarMap() {
       .scaleExtent([MIN_ZOOM, MAX_ZOOM])
       .on('zoom', (event: D3ZoomEvent<HTMLCanvasElement, unknown>) => {
         transformRef.current = event.transform
-        if (!fittingRef.current) userMovedRef.current = true
+        if (!fittingRef.current) { userMovedRef.current = true; setHasMoved(true) }
         setZoomPct(Math.round(event.transform.k * 100))
         // Clear tooltip on pan/zoom
         setTooltip(null)
@@ -130,8 +133,9 @@ export function StarMap() {
       weight: getVTubersByConstellationLive(vtubers, c.id).length,
       labelHalfWidthPx: (measure?.measureText(c.name).width ?? c.name.length * 9) / 2 + 6,
     }))
+    const isPhone = dimensions.width < 640
     const fit = fitMapTransform(points, dimensions.width, dimensions.height, {
-      pad: 110, minK: MIN_ZOOM, maxK: 1, insetTop: 56, insetBottom: 48, insetX: 8,
+      pad: 110, minK: MIN_ZOOM, maxK: 1, insetTop: isPhone ? 68 : 96, insetBottom: isPhone ? 128 : 68, insetX: 16,
     })
     if (!fit) return
     fittingRef.current = true
@@ -519,13 +523,56 @@ export function StarMap() {
     }
 
     if (c && canvas && zb) {
-      // Zoom into constellation
-      const t = zoomIdentity
-        .translate(dimensions.width / 2 - c.position.x * 2.5, dimensions.height / 2 - c.position.y * 2.5)
-        .scale(2.5)
-      select(canvas).call(zb.transform, t)
+      // Smoothly zoom into constellation (respecting prefers-reduced-motion)
+      const target = zoomIdentity
+        .translate(dimensions.width / 2 - c.position.x * 2.4, dimensions.height / 2 - c.position.y * 2.4)
+        .scale(2.4)
+      const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (reduced) {
+        select(canvas).call(zb.transform, target)
+        return
+      }
+      if (animRafRef.current) cancelAnimationFrame(animRafRef.current)
+      const start = transformRef.current
+      const startedAt = performance.now()
+      const duration = 320
+      const step = (now: number) => {
+        const p = Math.min(1, (now - startedAt) / duration)
+        const ease = 1 - Math.pow(1 - p, 3)
+        const next = zoomIdentity
+          .translate(start.x + (target.x - start.x) * ease, start.y + (target.y - start.y) * ease)
+          .scale(start.k + (target.k - start.k) * ease)
+        select(canvas).call(zb.transform, next)
+        if (p < 1) {
+          animRafRef.current = requestAnimationFrame(step)
+        } else {
+          animRafRef.current = null
+        }
+      }
+      animRafRef.current = requestAnimationFrame(step)
     }
   }, [router, dimensions.width, dimensions.height])
+
+  const resetView = useCallback(() => {
+    const canvas = canvasRef.current
+    const zb = zoomBehaviorRef.current
+    if (!canvas || !zb || !constellationsRef.current.length) return
+    const isPhone = dimensions.width < 640
+    const points = constellationsRef.current.map(c => ({
+      ...c.position,
+      weight: getVTubersByConstellationLive(vtubersRef.current, c.id).length,
+      labelHalfWidthPx: c.name.length * 4.5 + 6,
+    }))
+    const fit = fitMapTransform(points, dimensions.width, dimensions.height, {
+      pad: 110, minK: MIN_ZOOM, maxK: 1, insetTop: isPhone ? 68 : 96, insetBottom: isPhone ? 128 : 68, insetX: 16,
+    })
+    if (!fit) return
+    fittingRef.current = true
+    userMovedRef.current = false
+    setHasMoved(false)
+    select(canvas).call(zb.transform, zoomIdentity.translate(fit.x, fit.y).scale(fit.k))
+    fittingRef.current = false
+  }, [dimensions.width, dimensions.height])
 
   return (
     <div ref={containerRef} className="relative w-full h-full min-h-[300px] md:min-h-[500px] bg-vault-void overflow-hidden">
@@ -573,21 +620,33 @@ export function StarMap() {
         </div>
       )}
 
-      {/* Zoom indicator */}
+      {/* Resting-state archive bar + zoom indicator (hidden on phone while first-visit card is open) */}
       {!loading && (
-        <div className="absolute bottom-4 left-4 flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/70 border border-white/10 text-xs select-none">
-          <span className="text-white/40">zoom</span>
-          <span className="text-white font-medium tabular-nums">{zoomPct}%</span>
+        <div className={`${hideOverlaysOnPhone ? 'hidden sm:flex' : 'flex'} absolute bottom-4 left-4 z-20 flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-surface bg-black/80 border border-white/15 backdrop-blur-sm text-label select-none`}>
+          <span className="font-mono uppercase tracking-[0.12em] text-vault-cream/85">
+            {constellations.length} constellations · {vtubers.length} creators
+          </span>
+          <span className="text-white/25" aria-hidden>|</span>
+          <span className="text-white/50">zoom <strong className="text-white font-medium tabular-nums">{zoomPct}%</strong></span>
           {zoomPct < ZOOM_THRESHOLD * 100 && (
-            <span className="text-cyan-400/60"><span className="sm:hidden">· pinch in to see creators</span><span className="hidden sm:inline">· scroll in to see creators</span></span>
+            <span className="hidden md:inline text-vault-gold/80">· click a constellation to explore</span>
+          )}
+          {hasMoved && (
+            <button
+              type="button"
+              onClick={resetView}
+              className="ml-1 rounded-control border border-white/15 px-2 py-0.5 text-label font-mono uppercase tracking-wider text-vault-cream hover:border-vault-gold/60 hover:text-vault-gold transition-colors"
+            >
+              Reset
+            </button>
           )}
         </div>
       )}
 
-      {/* Instructions */}
+      {/* Desktop instructions — hidden on phones so it never collides with the top mode toggle */}
       {!loading && (
-        <div className="absolute top-4 right-4 px-3 py-1.5 rounded-lg bg-black/60 border border-white/10 text-xs text-white/30 select-none">
-          <span className="sm:hidden">pinch to zoom · drag to pan · tap to explore</span><span className="hidden sm:inline">scroll to zoom · drag to pan · click to explore</span>
+        <div className="hidden md:block absolute top-3 right-4 z-20 px-3 py-1.5 rounded-surface bg-black/65 border border-white/10 backdrop-blur-sm text-label text-white/50 select-none">
+          scroll to zoom · drag to pan · click a constellation
         </div>
       )}
 
@@ -600,7 +659,7 @@ export function StarMap() {
             top: Math.max(tooltip.sy - 16, 8),
           }}
         >
-          <div className="w-56 rounded-xl bg-black/95 border border-cyan-400/30 shadow-2xl shadow-cyan-900/40 overflow-hidden backdrop-blur-sm">
+          <div className="w-56 rounded-surface bg-black/95 border border-cyan-400/30 shadow-2xl shadow-cyan-900/40 overflow-hidden backdrop-blur-sm">
             <div className="flex items-center gap-3 p-3 border-b border-white/5">
               <img
                 src={tooltip.vtuber.avatarUrl}

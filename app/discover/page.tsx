@@ -17,7 +17,7 @@ function FirstTimerBanner({ mode, onClose }: { mode: MapMode; onClose: () => voi
   return (
     // max-sm:right-20 keeps the card clear of the floating + button (right-4, 56px wide) on phones.
     <div className="absolute bottom-4 left-4 max-sm:right-20 z-30 max-w-sm pointer-events-auto">
-      <div className="bg-black/80 border border-white/10 rounded-xl px-4 py-3 backdrop-blur-sm">
+      <div className="bg-black/85 border border-white/15 rounded-surface px-4 py-3 backdrop-blur-sm">
         <div className="flex items-start gap-3">
           <Compass className="h-5 w-5 text-vault-gold flex-shrink-0" />
           <div>
@@ -79,14 +79,14 @@ function DiscoverPageContent() {
     >
       {/* Toggle */}
       <div
-        className="absolute top-3 left-4 z-30 flex items-center gap-1 p-1 rounded-xl bg-black/70 border border-white/10 backdrop-blur-sm pointer-events-auto"
+        className="absolute top-3 left-4 z-30 flex items-center gap-1 p-1 rounded-surface bg-black/75 border border-white/15 backdrop-blur-sm pointer-events-auto"
         style={{ isolation: 'isolate' }}
       >
         <button
           type="button"
           aria-pressed={mode === 'vibe'}
           onClick={() => handleModeChange('vibe')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vault-gold/60 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-control border text-label font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vault-gold/60 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 ${
             mode === 'vibe'
               ? 'bg-vault-gold/20 text-vault-gold border-vault-gold/30'
               : 'border-transparent text-white/50 hover:text-white'
@@ -99,7 +99,7 @@ function DiscoverPageContent() {
           type="button"
           aria-pressed={mode === 'niche'}
           onClick={() => handleModeChange('niche')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vault-gold/60 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-control border text-label font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vault-gold/60 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80 ${
             mode === 'niche'
               ? 'bg-vault-gold/20 text-vault-gold border-vault-gold/30'
               : 'border-transparent text-white/50 hover:text-white'
@@ -110,16 +110,22 @@ function DiscoverPageContent() {
         </button>
         <Link
           href="/search"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-transparent text-xs font-medium text-white/50 hover:text-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vault-gold/60 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-control border border-transparent text-label font-medium text-white/50 hover:text-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vault-gold/60 motion-safe:active:scale-[0.97] motion-reduce:active:opacity-80"
         >
           <List className="h-3.5 w-3.5" />
           List
         </Link>
       </div>
+      <div
+        className="hidden sm:flex items-center gap-2 absolute top-16 left-4 z-20 px-3 py-1 rounded-surface bg-black/65 border border-white/10 backdrop-blur-sm text-label font-mono uppercase tracking-[0.14em] text-vault-cream/80 pointer-events-none"
+      >
+        <span className="h-1.5 w-1.5 rounded-pill bg-vault-gold" aria-hidden />
+        {mode === 'vibe' ? 'Personality constellations' : 'Niche rooms'}
+      </div>
 
       {/* Map */}
       <div className="absolute inset-0">
-        {mode === 'vibe' ? <StarMap /> : <NicheMap hideInstructionsOnPhone={hintOpen !== false} />}
+        {mode === 'vibe' ? <StarMap hideOverlaysOnPhone={hintOpen !== false} /> : <NicheMap hideInstructionsOnPhone={hintOpen !== false} />}
       </div>
 
       {hintOpen && <FirstTimerBanner mode={mode} onClose={closeHint} />}
