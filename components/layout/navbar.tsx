@@ -18,11 +18,11 @@ import { CREATOR_WAY_IN } from '@/lib/site-copy'
 import { FEATURES } from '@/lib/features'
 
 const navItems = [
-  { href: '/pulse',          label: 'Pulse',          icon: Activity   },
-  { href: '/discover',       label: 'Discover',       icon: Compass    },
-  { href: '/clips',          label: 'Clips',          icon: Film       },
-  { href: '/bets',           label: 'Bets',           icon: Trophy     },
-  { href: '/leaderboard',    label: 'Leaderboard',    icon: TrendingUp },
+  { href: '/pulse',          label: 'Pulse',          icon: Activity,   iconAnim: 'nav-icon-pulse'       },
+  { href: '/discover',       label: 'Discover',       icon: Compass,    iconAnim: 'nav-icon-discover'    },
+  { href: '/clips',          label: 'Clips',          icon: Film,       iconAnim: 'nav-icon-clips'       },
+  { href: '/bets',           label: 'Bets',           icon: Trophy,     iconAnim: 'nav-icon-bets'        },
+  { href: '/leaderboard',    label: 'Leaderboard',    icon: TrendingUp, iconAnim: 'nav-icon-leaderboard' },
 ]
 
 const moreItems = [
@@ -83,25 +83,25 @@ export function Navbar() {
 
   return (
     <NavRgbGlitch>
-      <nav className="container mx-auto flex h-16 items-center px-4 gap-4">
+      <nav className="mx-auto flex h-16 w-full max-w-[1600px] items-center px-3 sm:px-4 gap-4">
 
         {/* Logo */}
         <Link href="/" data-nav-glitch className="flex items-center gap-2 group shrink-0">
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-vault-gold to-vault-bronze">
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-control bg-gradient-to-br from-vault-gold to-vault-bronze">
             <span className="font-bold text-vault-deep text-lg">O</span>
-            <div className="absolute inset-0 rounded-lg bg-vault-gold/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="absolute inset-0 rounded-control bg-vault-gold/20 opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>
           <div className="flex flex-col">
             <span className="text-lg font-bold tracking-tight text-vault-cream">
               Obscura<span className="text-gold-gradient">VT</span>
             </span>
-            <span className="text-[10px] text-muted-foreground -mt-1 hidden sm:block">Find Your Oshi</span>
+            <span className="text-label text-muted-foreground -mt-1 hidden sm:block">Find Your Oshi</span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-1">
-          {navItems.map(({ href, label, icon: Icon }) => {
+          {navItems.map(({ href, label, icon: Icon, iconAnim }) => {
             const isActive = pathname === href || pathname?.startsWith(href + '/')
             return (
               <Link
@@ -110,13 +110,14 @@ export function Navbar() {
                 data-nav-glitch
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+                  'group relative flex items-center gap-2 px-3 py-2 rounded-control text-sm font-medium transition-colors duration-200',
+                  'after:pointer-events-none after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:rounded-pill after:bg-vault-gold after:transition-all after:duration-200 motion-reduce:after:transition-none',
                   isActive
-                    ? 'bg-vault-gold/10 text-vault-gold'
-                    : 'text-muted-foreground hover:text-vault-cream hover:bg-muted/50'
+                    ? 'bg-vault-gold/10 text-vault-gold after:opacity-100 after:scale-x-100'
+                    : 'text-muted-foreground hover:text-vault-cream hover:bg-muted/50 after:opacity-0 after:scale-x-50'
                 )}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className={cn('h-4 w-4 shrink-0', iconAnim)} />
                 {label}
               </Link>
             )
@@ -136,7 +137,7 @@ export function Navbar() {
               <Link
                 href="/my-profile"
                 data-nav-glitch
-                className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-muted/50 border border-border hover:border-vault-gold/40 transition-colors"
+                className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-control bg-muted/50 border border-border hover:border-vault-gold/40 transition-colors"
               >
                 <div className="h-4 w-4 rounded-full bg-gradient-to-br from-vault-gold to-vault-amber" />
                 <span className="text-sm font-medium text-vault-cream tabular-nums">{user.coins.toLocaleString()}</span>
@@ -148,7 +149,7 @@ export function Navbar() {
                 <Link href="/notifications" data-nav-glitch aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}>
                   <Bell className="h-5 w-5" />
                   {unread > 0 && (
-                    <span aria-hidden className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-vault-gold text-vault-deep text-[10px] font-bold flex items-center justify-center">
+                    <span aria-hidden className="absolute -top-0.5 -right-0.5 h-4 w-4 rounded-full bg-vault-gold text-vault-deep text-label font-bold flex items-center justify-center">
                       {unread > 9 ? '9+' : unread}
                     </span>
                   )}
@@ -188,11 +189,11 @@ export function Navbar() {
           {/* More dropdown for desktop */}
           <div className="hidden md:relative md:flex shrink-0">
             <details className="group">
-              <summary data-nav-glitch className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-vault-cream hover:bg-muted/50 active:bg-muted cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <summary data-nav-glitch className="flex items-center gap-1 px-3 py-2 rounded-control text-sm font-medium text-muted-foreground hover:text-vault-cream hover:bg-muted/50 active:bg-muted cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                 More
                 <ChevronDown aria-hidden className="h-4 w-4 transition-transform duration-300 ease-out group-open:rotate-180 motion-reduce:transition-none" />
               </summary>
-              <div className="absolute right-0 top-full mt-1 w-48 vault-card rounded-xl border border-border shadow-xl z-50 py-1 animate-in fade-in-0 slide-in-from-top-1 duration-300 ease-out motion-reduce:animate-none">
+              <div className="absolute right-0 top-full mt-1 w-48 vault-card rounded-surface border border-border shadow-xl z-50 py-1 animate-in fade-in-0 slide-in-from-top-1 duration-300 ease-out motion-reduce:animate-none">
                 {moreItems.map(({ href, label, icon: Icon }) => (
                   <Link key={href} href={href}
                     className="flex items-center gap-2 px-4 py-2.5 text-sm text-muted-foreground hover:text-vault-cream hover:bg-muted/50 active:bg-muted transition-colors">

@@ -10,7 +10,7 @@ export const SITE_TITLE = `${SITE_NAME} — The interactive archive for VTubers 
 export const SITE_HERO = 'The interactive archive for VTubers and fans.'
 
 export const SITE_DESCRIPTION =
-  'Fans: discover small VTubers, file their best moments, and play along. VTubers: a new way to interact with your fans. Free. No cut.'
+  'Discover small VTubers and file their best clips. For creators, a new way to interact with fans. Free. No cut.'
 
 
 /** Public X account for feedback and profile-link requests. Handle is the single source. */
@@ -30,13 +30,13 @@ export const TESTING_BANNER = {
 } as const
 
 export const EMPTY = {
-  clips: 'No clips yet.',
-  circle: 'Add creators from Discover to see their activity here.',
-  circleQuiet: 'Nothing new from your Circle right now.',
+  clips: 'No clips on file yet.',
+  circle: 'Follow creators from Discover to track their activity here.',
+  circleQuiet: 'Nothing new in your Circle.',
   schedule: 'No schedule on file.',
-  bets: 'No open bets.',
-  cmdmi: 'No active goal.',
-  notifications: 'No notifications.',
+  bets: 'No open predictions.',
+  cmdmi: 'No active goal on file.',
+  notifications: 'All quiet. No notifications.',
   weekly: 'Loading digest…',
   digestOffline: 'Digest unavailable.',
 } as const
@@ -167,7 +167,7 @@ export const VTUBER_SUBMIT = {
 /** Homepage hero (CMO spec, Nov 16 2026). */
 export const HOME_HERO = {
   title: 'The interactive archive for VTubers and fans.',
-  sub: 'Fans: discover small VTubers, file their best moments, and play along. VTubers: a new way to interact with your fans. Free. No cut.',
+  sub: 'Discover small VTubers and file their best clips. For creators, a new way to interact with fans. Free. No cut.',
   findOshi: 'FIND MY OSHI →',
   nominate: 'NOMINATE A SUBJECT →',
   fileClip: '+ FILE A CLIP',

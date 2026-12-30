@@ -168,7 +168,7 @@ export default async function ClusterContentWallPage({ params }: ClusterPageProp
           >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.14),transparent_45%)]" />
             <div className="relative z-10">
-              <div className="mb-3 inline-flex items-center rounded-full border border-white/20 bg-black/20 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.24em] text-vault-cream/80">
+              <div className="mb-3 inline-flex items-center rounded-pill border border-white/20 bg-black/20 px-3 py-1 text-label font-mono uppercase tracking-[0.24em] text-vault-cream/80">
                 Cluster dossier
               </div>
               <GlitchHeading as="h1" className="text-2xl font-bold text-vault-cream md:text-3xl">
@@ -178,16 +178,16 @@ export default async function ClusterContentWallPage({ params }: ClusterPageProp
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-vault-cream/70">{heroDescription}</p>
 
               <div className="mt-6 flex flex-wrap gap-3 text-sm text-vault-cream/80">
-                <div className="rounded border border-white/10 bg-black/20 px-3 py-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-vault-gold">Creators</span>
+                <div className="rounded-surface border border-white/10 bg-black/20 px-3 py-2">
+                  <span className="font-mono text-label uppercase tracking-[0.2em] text-vault-gold">Creators</span>
                   <div className="mt-1 font-semibold">{orderedCreators.length}</div>
                 </div>
-                <div className="rounded border border-white/10 bg-black/20 px-3 py-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-vault-gold">Clips</span>
+                <div className="rounded-surface border border-white/10 bg-black/20 px-3 py-2">
+                  <span className="font-mono text-label uppercase tracking-[0.2em] text-vault-gold">Clips</span>
                   <div className="mt-1 font-semibold">{clips.length}</div>
                 </div>
-                <div className="rounded border border-white/10 bg-black/20 px-3 py-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-vault-gold">Fan art</span>
+                <div className="rounded-surface border border-white/10 bg-black/20 px-3 py-2">
+                  <span className="font-mono text-label uppercase tracking-[0.2em] text-vault-gold">Fan art</span>
                   <div className="mt-1 font-semibold">{fanArt.length}</div>
                 </div>
               </div>

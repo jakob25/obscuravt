@@ -246,47 +246,49 @@ export default async function PulseFeed() {
 
   return (
     <div className="min-h-screen">
-      <section className="border-b border-border bg-vault-deep/60">
-        <div className="mx-auto w-full max-w-[1600px] px-2 sm:px-3 py-5">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-            <div className="max-w-2xl">
-              <GlitchHeading as="h1" className="text-2xl sm:text-3xl font-bold text-vault-cream">
+      <section className="border-b border-border bg-vault-deep/70">
+        <div className="mx-auto w-full max-w-[1600px] px-3 sm:px-4 py-7 sm:py-9">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <GlitchHeading as="h1" className="text-3xl sm:text-4xl lg:text-[2.5rem] leading-[1.12] tracking-tight font-bold text-vault-cream text-balance">
                 {HOME_HERO.title}
               </GlitchHeading>
-              <p className="text-sm text-muted-foreground mt-2">{HOME_HERO.sub}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
+              <p className="mt-3 max-w-2xl text-base sm:text-lg leading-relaxed text-vault-cream/75">{HOME_HERO.sub}</p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
                 <Link
                   href="/find-my-oshi"
-                  className="inline-flex items-center rounded-md bg-vault-gold px-4 py-2 text-xs font-bold tracking-wider text-vault-deep hover:bg-vault-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.97]"
+                  className="inline-flex items-center rounded-control bg-vault-gold px-4 py-2.5 text-label font-bold tracking-wider text-vault-deep hover:bg-vault-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.97] transition-colors"
                 >
                   {HOME_HERO.findOshi}
                 </Link>
                 <Link
                   href="/nominator"
                   data-testid="home-nominate"
-                  className="inline-flex items-center rounded-md border border-vault-gold/60 px-4 py-2 text-xs font-bold tracking-wider text-vault-gold hover:bg-vault-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.97]"
+                  className="inline-flex items-center rounded-control border border-vault-gold/60 px-4 py-2.5 text-label font-bold tracking-wider text-vault-gold hover:bg-vault-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.97] transition-colors"
                 >
                   {HOME_HERO.nominate}
                 </Link>
               </div>
               <VtuberClaimLine />
             </div>
-            {/* Stats stay, but quieter and after the pitch */}
-            <dl className="grid grid-cols-3 gap-2 text-center md:text-left md:min-w-[22rem]" aria-label="On file">
+            {/* Sharp archive stat strip — no dead space, no awkward CTA wrapping */}
+            <dl className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left lg:shrink-0" aria-label="On file">
               {[
                 { label: 'Creators', value: stats.vtuberCount, action: null },
                 { label: 'Clips', value: stats.clipCount, action: { href: '/clips?submit=1', text: HOME_HERO.fileClip } },
                 { label: 'Fans in the Vault', value: stats.userCount, action: { href: '/login', text: HOME_HERO.joinVault } },
               ].map(s => (
-                <div key={s.label} className="rounded-lg border border-border/60 px-3 py-2">
-                  <dt className="text-[10px] uppercase tracking-wider text-muted-foreground">{s.label}</dt>
-                  <dd className="text-base font-semibold text-vault-cream tabular-nums">{s.value.toLocaleString()}</dd>
-                  {s.action && (
-                    <dd>
-                      <Link href={s.action.href} className="text-[10px] font-semibold tracking-wider text-vault-gold hover:underline">
+                <div key={s.label} className="rounded-surface border border-border/70 bg-vault-card/60 px-4 py-3 flex flex-col justify-between gap-1 min-w-[10.5rem]">
+                  <dt className="text-label font-mono uppercase tracking-wider text-muted-foreground whitespace-nowrap">{s.label}</dt>
+                  <dd className="text-xl font-bold text-vault-cream tabular-nums leading-tight">{s.value.toLocaleString()}</dd>
+                  {s.action ? (
+                    <dd className="pt-0.5">
+                      <Link href={s.action.href} className="text-label font-mono font-semibold tracking-wider text-vault-gold hover:underline whitespace-nowrap">
                         {s.action.text}
                       </Link>
                     </dd>
+                  ) : (
+                    <dd className="pt-0.5 text-label font-mono tracking-wider text-muted-foreground whitespace-nowrap">ON FILE</dd>
                   )}
                 </div>
               ))}
@@ -295,7 +297,7 @@ export default async function PulseFeed() {
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-[1600px] px-2 sm:px-3 py-5 pb-5 space-y-5">
+      <div className="mx-auto w-full max-w-[1600px] px-3 sm:px-4 py-6 pb-8 space-y-6">
         {(() => {
           const first = (clips as { profile_id?: string | null; vtuber_name?: string | null }[]).find(c => !!c.profile_id)
           return (
@@ -314,13 +316,13 @@ export default async function PulseFeed() {
               {clips.map((c: any, i: number) => (
                 <div
                   key={c.id}
-                  className={`vault-card rounded-lg overflow-hidden hover:border-vault-gold/30 transition-all bg-vault-deep/40 border border-border${i >= 3 ? ' max-sm:hidden' : ''}`}
+                  className={`vault-card rounded-surface overflow-hidden hover:border-vault-gold/30 transition-all bg-vault-deep/40 border border-border${i >= 3 ? ' max-sm:hidden' : ''}`}
                 >
                   <a href={c.clip_url} target="_blank" rel="noopener noreferrer" aria-label={`Watch ${c.title || 'clip'}`} className="relative aspect-video bg-vault-deep block">
                     {c.thumbnail_url ? (
                       <img src={c.thumbnail_url} alt="" loading={i < 3 ? undefined : 'lazy'} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                     ) : (
-                      <div className="absolute inset-0 flex items-center justify-center text-muted-foreground text-[10px]">No preview</div>
+                      <div className="absolute inset-0 flex items-center justify-center text-muted-foreground text-label">No preview</div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-vault-scrim/80 via-transparent to-transparent" />
                   </a>
@@ -367,7 +369,7 @@ export default async function PulseFeed() {
                 <Link
                   key={v.id}
                   href={`/vtuber/${v.id}`}
-                  className={`vault-card rounded-xl p-4 hover:border-sky-400/40 transition-all flex items-center gap-3 border border-sky-400/20 bg-vault-deep/40${i >= 3 ? ' max-sm:hidden' : ''}`}
+                  className={`vault-card rounded-surface p-4 hover:border-sky-400/40 transition-all flex items-center gap-3 border border-sky-400/20 bg-vault-deep/40${i >= 3 ? ' max-sm:hidden' : ''}`}
                 >
                   {v.avatar_url ? (
                     <img src={sizedAvatarUrl(v.avatar_url, 80) ?? undefined} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 rounded-full object-cover flex-shrink-0" />
@@ -398,7 +400,7 @@ export default async function PulseFeed() {
                       <div className="bg-muted/20">
                         <img src={a.image_url} alt="fan art" loading="lazy" decoding="async" className="w-full object-cover" />
                         <div className="p-2 bg-vault-deep/80">
-                          <span className="text-[10px] text-muted-foreground">fan art · {a.submitted_by}</span>
+                          <span className="text-label text-muted-foreground">fan art · {a.submitted_by}</span>
                         </div>
                       </div>
                     </GalleryWallItem>
@@ -418,7 +420,7 @@ export default async function PulseFeed() {
                 <Link
                   key={v.id}
                   href={`/vtuber/${v.id}`}
-                  className={`vault-card rounded-xl p-4 hover:border-vault-gold/30 transition-all flex items-center gap-3 bg-vault-deep/40${i >= 3 ? ' max-sm:hidden' : ''}`}
+                  className={`vault-card rounded-surface p-4 hover:border-vault-gold/30 transition-all flex items-center gap-3 bg-vault-deep/40${i >= 3 ? ' max-sm:hidden' : ''}`}
                 >
                   {v.avatar_url ? (
                     <img src={sizedAvatarUrl(v.avatar_url, 80) ?? undefined} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 rounded-full object-cover flex-shrink-0" />
@@ -430,10 +432,10 @@ export default async function PulseFeed() {
                   <div className="min-w-0">
                     <p className="font-semibold text-vault-cream truncate">{v.name}</p>
                     {addedLabel(v.created_at) && (
-                      <p className="text-[10px] text-muted-foreground">added {addedLabel(v.created_at)}</p>
+                      <p className="text-label text-muted-foreground">added {addedLabel(v.created_at)}</p>
                     )}
                     {clipsOnFile[v.id] ? (
-                      <p className="text-[10px] text-vault-gold">{clipsOnFile[v.id]} on file</p>
+                      <p className="text-label text-vault-gold">{clipsOnFile[v.id]} on file</p>
                     ) : null}
                     {v.bio && <p className="text-xs text-muted-foreground line-clamp-1">{v.bio}</p>}
                   </div>

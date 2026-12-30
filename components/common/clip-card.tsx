@@ -97,7 +97,7 @@ export function ClipCard({ clip, onPlay, credit }: ClipCardProps) {
 
   return (
     <div className="group flex flex-col items-center pb-3">
-      <div className="relative w-full max-w-[320px] overflow-hidden rounded-md border border-vault-bronze/30 bg-vault-scrim" style={{ aspectRatio: '16 / 9' }}>
+      <div className="relative w-full max-w-[320px] overflow-hidden rounded-surface border border-vault-bronze/30 bg-vault-scrim" style={{ aspectRatio: '16 / 9' }}>
         {isPlaying && embedUrl ? (
           <iframe
             src={embedUrl + (platform === 'youtube' ? '&autoplay=1' : '&autoplay=true')}
@@ -129,13 +129,13 @@ export function ClipCard({ clip, onPlay, credit }: ClipCardProps) {
               </div>
             </div>
             {duration && (
-              <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded bg-vault-scrim/80 px-2 py-1 text-[10px] text-vault-on-scrim">
+              <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded-control bg-vault-scrim/80 px-2 py-1 text-label text-vault-on-scrim">
                 <Clock className="h-3 w-3" />
                 {duration}
               </div>
             )}
             <div
-              className={`absolute left-2 top-2 rounded border px-2 py-1 text-[10px] font-medium ${
+              className={`absolute left-2 top-2 rounded-control border px-2 py-0.5 text-label font-medium ${
                 clip.type === 'raw'
                   ? 'border-vault-gold/30 bg-vault-gold/20 text-vault-gold'
                   : 'border-vault-bronze/30 bg-vault-bronze/20 text-vault-bronze'
@@ -143,11 +143,11 @@ export function ClipCard({ clip, onPlay, credit }: ClipCardProps) {
             >
               {clip.type === 'raw' ? 'Raw Clip' : 'Edited'}
             </div>
-            <div className="absolute right-2 top-2 rounded bg-vault-scrim/80 px-2 py-1 text-[10px] capitalize text-vault-on-scrim/70">
+            <div className="absolute right-2 top-2 rounded-control bg-vault-scrim/80 px-2 py-1 text-label capitalize text-vault-on-scrim/70">
               {platformLabel}
             </div>
             {linkOnly && !shownThumb && (
-              <div className="absolute bottom-2 left-2 rounded bg-vault-scrim/80 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-vault-on-scrim/80">
+              <div className="absolute bottom-2 left-2 rounded-control bg-vault-scrim/80 px-2 py-1 font-mono text-label uppercase tracking-[0.1em] text-vault-on-scrim/80">
                 Opens on {platformLabel}
               </div>
             )}

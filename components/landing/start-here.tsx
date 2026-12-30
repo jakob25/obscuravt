@@ -47,14 +47,14 @@ export function StartHere({ creatorHref, creatorName }: StartHereProps) {
   ]
 
   return (
-    <section aria-labelledby="start-here-title" className="vault-card rounded-xl border border-border bg-vault-deep/40 p-panel" data-testid="start-here">
+    <section aria-labelledby="start-here-title" className="vault-card rounded-surface border border-border bg-vault-deep/50 p-panel" data-testid="start-here">
       <div className="flex items-start justify-between gap-3 mb-3">
         <h2 id="start-here-title" className="text-base font-bold text-vault-cream">New here? Start with these three</h2>
         <button
           type="button"
           onClick={dismiss}
           aria-label="Hide the start-here steps"
-          className="-m-1 p-1 rounded-md text-muted-foreground hover:text-vault-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.97]"
+          className="-m-1 p-1 rounded-control text-muted-foreground hover:text-vault-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.97]"
         >
           <X className="h-4 w-4" aria-hidden />
         </button>
@@ -64,9 +64,9 @@ export function StartHere({ creatorHref, creatorName }: StartHereProps) {
           <li key={s.n}>
             <Link
               href={s.href}
-              className="group flex h-full items-start gap-3 rounded-lg border border-border bg-vault-deep/40 p-3 hover:border-vault-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.98] motion-safe:transition-transform"
+              className="group flex h-full items-start gap-3 rounded-surface border border-border/80 bg-vault-card/50 p-3.5 hover:border-vault-gold/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-safe:active:scale-[0.98] motion-safe:transition-transform"
             >
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-vault-gold/15 text-vault-gold">
+              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-pill bg-vault-gold/15 text-vault-gold">
                 <s.icon className="h-4 w-4" strokeWidth={2.25} aria-hidden />
               </span>
               <span className="min-w-0">

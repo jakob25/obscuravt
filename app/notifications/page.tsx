@@ -114,7 +114,7 @@ export default function NotificationsPage() {
                   </div>
                   {!n.is_read && <span className="h-2 w-2 rounded-full bg-vault-gold flex-shrink-0 mt-1.5" />}
                 </div>
-                <p className="text-[10px] text-muted-foreground/60 mt-2">
+                <p className="text-label text-muted-foreground/60 mt-2">
                   {new Date(n.created_at).toLocaleString()}
                 </p>
               </VaultPanel>

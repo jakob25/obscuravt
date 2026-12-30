@@ -42,7 +42,7 @@ export function VibeTag({ tagId, size = 'md', showCategory = false, className }:
       <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: tag.color }} />
       {tag.name}
       {showCategory && (
-        <span className="text-muted-foreground text-[10px] uppercase tracking-wider">{tag.category}</span>
+        <span className="text-muted-foreground text-label uppercase tracking-wider">{tag.category}</span>
       )}
     </span>
   )
