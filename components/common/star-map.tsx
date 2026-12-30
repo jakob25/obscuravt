@@ -623,7 +623,7 @@ export function StarMap({ hideOverlaysOnPhone = false }: { hideOverlaysOnPhone?:
       {/* Resting-state archive bar + zoom indicator (hidden on phone while first-visit card is open) */}
       {!loading && (
         <div className={`${hideOverlaysOnPhone ? 'hidden sm:flex' : 'flex'} absolute bottom-4 left-4 z-20 flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-surface bg-black/80 border border-white/15 backdrop-blur-sm text-label select-none`}>
-          <span className="font-mono uppercase tracking-[0.12em] text-vault-cream/85">
+          <span className="font-mono uppercase tracking-[0.12em] text-white/85">
             {constellations.length} constellations · {vtubers.length} creators
           </span>
           <span className="text-white/25" aria-hidden>|</span>
@@ -635,7 +635,7 @@ export function StarMap({ hideOverlaysOnPhone = false }: { hideOverlaysOnPhone?:
             <button
               type="button"
               onClick={resetView}
-              className="ml-1 rounded-control border border-white/15 px-2 py-0.5 text-label font-mono uppercase tracking-wider text-vault-cream hover:border-vault-gold/60 hover:text-vault-gold transition-colors"
+              className="ml-1 rounded-control border border-white/15 px-2 py-0.5 text-label font-mono uppercase tracking-wider text-white hover:border-vault-gold/60 hover:text-vault-gold transition-colors"
             >
               Reset
             </button>

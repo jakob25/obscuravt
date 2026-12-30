@@ -117,7 +117,7 @@ function DiscoverPageContent() {
         </Link>
       </div>
       <div
-        className="hidden sm:flex items-center gap-2 absolute top-16 left-4 z-20 px-3 py-1 rounded-surface bg-black/65 border border-white/10 backdrop-blur-sm text-label font-mono uppercase tracking-[0.14em] text-vault-cream/80 pointer-events-none"
+        className="hidden sm:flex items-center gap-2 absolute top-16 left-4 z-20 px-3 py-1 rounded-surface bg-black/65 border border-white/10 backdrop-blur-sm text-label font-mono uppercase tracking-[0.14em] text-white/85 pointer-events-none"
       >
         <span className="h-1.5 w-1.5 rounded-pill bg-vault-gold" aria-hidden />
         {mode === 'vibe' ? 'Personality constellations' : 'Niche rooms'}
