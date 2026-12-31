@@ -253,7 +253,10 @@ export default async function PulseFeed() {
               <GlitchHeading as="h1" className="text-3xl sm:text-4xl lg:text-[2.5rem] leading-[1.12] tracking-tight font-bold text-vault-cream text-balance">
                 {HOME_HERO.title}
               </GlitchHeading>
-              <p className="mt-3 max-w-2xl text-base sm:text-lg leading-relaxed text-vault-cream/75">{HOME_HERO.sub}</p>
+              <p className="mt-3 max-w-2xl text-base sm:text-lg leading-relaxed text-vault-cream/75">
+                <span className="block text-pretty"><span className="font-medium text-vault-cream">{HOME_HERO.sub.fans.label}</span> {HOME_HERO.sub.fans.text}</span>{' '}
+                <span className="mt-1 block text-pretty"><span className="font-medium text-vault-cream">{HOME_HERO.sub.creators.label}</span> {HOME_HERO.sub.creators.text}</span>
+              </p>
               <div className="mt-5 flex flex-wrap gap-2.5">
                 <Link
                   href="/find-my-oshi"

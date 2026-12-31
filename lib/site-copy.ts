@@ -10,7 +10,7 @@ export const SITE_TITLE = `${SITE_NAME} — The interactive archive for VTubers 
 export const SITE_HERO = 'The interactive archive for VTubers and fans.'
 
 export const SITE_DESCRIPTION =
-  'Discover small VTubers and file their best clips. For creators, a new way to interact with fans. Free. No cut.'
+  'Fans: discover small VTubers, file their best moments, and play along. VTubers: a new way to interact with your fans. Free. No cut.'
 
 
 /** Public X account for feedback and profile-link requests. Handle is the single source. */
@@ -167,7 +167,10 @@ export const VTUBER_SUBMIT = {
 /** Homepage hero (CMO spec, Nov 16 2026). */
 export const HOME_HERO = {
   title: 'The interactive archive for VTubers and fans.',
-  sub: 'Discover small VTubers and file their best clips. For creators, a new way to interact with fans. Free. No cut.',
+  sub: {
+    fans: { label: 'Fans:', text: 'discover small VTubers, file their best moments, and play along.' },
+    creators: { label: 'VTubers:', text: 'a new way to interact with your fans. Free. No cut.' },
+  },
   findOshi: 'FIND MY OSHI →',
   nominate: 'NOMINATE A SUBJECT →',
   fileClip: '+ FILE A CLIP',
